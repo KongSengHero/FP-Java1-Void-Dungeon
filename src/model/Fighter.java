@@ -47,57 +47,57 @@ public class Fighter {
     protected double critMult = 1.75;
 
     public Fighter(String name, int maxHp, int attack, int defense) {
-        // TODO: Member 2
-        // Store name, maxHp, attack and defense. Set hp = maxHp.
+        this.name = name;
+        this.maxHp = maxHp;
+        this.hp = maxHp;
+        this.attack = attack;
+        this.defense = defense;
     }
 
     // The player overrides these three to add weapon and armor bonuses.
     public int getAttack() {
-        // TODO: Member 2
-        return 0;
+        return attack;
     }
 
     public int getDefense() {
-        // TODO: Member 2
-        return 0;
+        return defense;
     }
 
     public double critChance() {
-        // TODO: Member 2
-        return 0;
+        return baseCrit;
     }
 
     // Rolls the damage of a normal attack, including a possible critical hit.
     public int attackDamage() {
-        // TODO: Member 2
-        // 1. int damage = Dice.vary(getAttack(), swing);
-        // 2. crit = Dice.chance(critChance());
-        // 3. If crit, damage = (int) Math.round(damage * critMult).
-        // 4. Return damage.
-        return 0;
+        int damage = Dice.vary(getAttack(), swing);
+        crit = Dice.chance(critChance());
+        if (crit) {
+            damage = (int) Math.round(damage * critMult);
+        }
+        return damage;
     }
 
     // Lowers hp by the incoming damage minus half the defense (guarding doubles the defense). Returns the damage taken.
     public int takeDamage(int incoming) {
-        // TODO: Member 2
-        // 1. int defenseUsed = getDefense(); if guarding, double it.
-        // 2. int damage = Math.max(1, incoming - defenseUsed / 2);
-        // 3. guarding = false;
-        // 4. hp = Math.max(0, hp - damage);
-        // 5. Return damage.
-        return 0;
+        int defenseUsed = getDefense();
+        if (guarding) {
+            defenseUsed = defenseUsed * 2;
+        }
+        int damage = Math.max(1, incoming - defenseUsed / 2);
+        guarding = false;
+        hp = Math.max(0, hp - damage);
+        return damage;
     }
 
     public boolean isDead() {
-        // TODO: Member 2
-        return false;
+        return hp <= 0;
     }
 
     // Restores hp (never above maxHp). Returns how much was really healed.
     public int heal(int amount) {
-        // TODO: Member 2
-        // 1. Remember hp before. 2. hp = Math.min(maxHp, hp + amount). 3. Return hp - before.
-        return 0;
+        int before = hp;
+        hp = Math.min(maxHp, hp + amount);
+        return hp - before;
     }
 
     // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====
@@ -152,6 +152,8 @@ public class Fighter {
         System.out.println("[SUCCESS] Fighter self-test passed successfully!");
     }
 }
+
+
 
 /*
  * ========================================================

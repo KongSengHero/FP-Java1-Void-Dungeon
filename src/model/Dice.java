@@ -36,18 +36,14 @@ public class Dice {
 
     // Returns true with the given percent chance (for example 20 means 20% of the time).
     public static boolean chance(double percent) {
-        // TODO: Member 2
-        // Return true when RANDOM.nextDouble() * 100 is smaller than percent.
-        return false;
+        return RANDOM.nextDouble() * 100 < percent;
     }
 
     // Changes a number up or down by up to the given fraction (0.15 means +/-15%), never below 1.
     public static int vary(int base, double fraction) {
-        // TODO: Member 2
-        // 1. int spread = (int) Math.round(base * fraction);
-        // 2. int result = base - spread + RANDOM.nextInt(2 * spread + 1);
-        // 3. Return Math.max(1, result).
-        return base;
+        int spread = (int) Math.round(base * fraction);
+        int result = base - spread + RANDOM.nextInt(2 * spread + 1);
+        return Math.max(1, result);
     }
 
     // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====
