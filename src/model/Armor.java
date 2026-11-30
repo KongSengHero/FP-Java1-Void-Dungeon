@@ -33,27 +33,26 @@ public class Armor extends Item {
 
     public Armor(String name, int defense, int maxHp, int price) {
         super(name, price);
-        // TODO: Member 4
-        // Store defense and maxHp.
+        this.defense = defense;
+        this.maxHp = maxHp;
     }
 
     public String stats() {
-        // TODO: Member 4
-        // Return "+" + defense + " DEF, +" + maxHp + " HP"
-        return "";
+        return "+" + defense + " DEF, +" + maxHp + " HP";
     }
 
     public String typeName() {
-        // TODO: Member 4
-        return "";
+        return "ARMOR";
     }
 
     // Better if it defends more, or defends the same but gives more HP.
     public boolean isUpgradeFor(Player player) {
-        // TODO: Member 4
-        // Same idea as Weapon: compare defense first, then maxHp.
-        return false;
+        Armor current = player.armor;
+        if (defense != current.defense){
+            return defense > current.defense;     
     }
+    return maxHp > current.maxHp;
+}
 
     // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====
 
