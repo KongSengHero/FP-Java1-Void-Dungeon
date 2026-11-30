@@ -35,40 +35,34 @@ public class Potion extends Item {
 
     public Potion(String name, int healHp, int mana, int price) {
         super(name, price);
-        // TODO: Member 4
-        // Store healHp and mana.
+        this.healHp = healHp;
+        this.mana = mana;
     }
 
     // The four potions of the game.
-    public static Potion healing() {
-        // TODO: Member 4
-        return null;
+    public static Potion healing() { 
+        return new Potion("Healing Potion", 110, 0, 75); 
     }
+    
 
     public static Potion mana() {
-        // TODO: Member 4
-        return null;
+       return new Potion("Mana Potion", 0, 60, 70); 
     }
 
     public static Potion mixed() {
-        // TODO: Member 4
-        return null;
+        return new Potion("Mixed Potion", 75, 30, 60);
     }
 
     public static Potion great() {
-        // TODO: Member 4
-        return null;
+        return new Potion("Great Potion", 140, 55, 135); 
     }
 
     public String stats() {
-        // TODO: Member 4
-        // Return healHp + " HP, " + mana + " MP"
-        return "";
+       return healHp + " HP, " + mana + " MP";
     }
 
     public String typeName() {
-        // TODO: Member 4
-        return "";
+        return "POTION";
     }
 
     // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====
