@@ -10,9 +10,9 @@ public class Menu {
         drain();
         clear();
         println();
-        println("  " + paint(YELLOW, rule(30)));
-        println("  " + paint(YELLOW, "   V O I D - D U N G E O N"));
-        println("  " + paint(YELLOW, rule(30)));
+        println("  " + paint(MAGENTA, rule(30)));
+        println("  " + paint(MAGENTA, "   V O I D - D U N G E O N"));
+        println("  " + paint(MAGENTA, rule(30)));
         println();
         println("  Escape the dungeon. Defeat the Void Dragon.");
         println();

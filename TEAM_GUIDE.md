@@ -17,10 +17,10 @@ Every file has a **self-test**: run it and it tells you what is right and what i
 
 | Member | Files to complete (`src/model/`) | Screens you own (`src/ui/`, `src/Main.java`) | What you are responsible for |
 | :--- | :--- | :--- | :--- |
-| **Member 1** | `WorldMap.java`<br>`Area.java`<br>`Game.java` | `Main.java`<br>`Term.java`<br>`Menu.java`<br>`RoomScreen.java` | The dungeon itself: the 5×5 world map and boss distance, the 11×17 rooms with walls and doors, building the whole game, walking, chests, shop and Lost Realm, the combat round, and the screens you see while walking around. |
-| **Member 2** | `Dice.java`<br>`Fighter.java`<br>`Player.java` | `CombatScreen.java` | Luck and damage rules, defense and guarding, the player's stats, equipment, potions, mana, XP and levels, and the fight screen. |
-| **Member 3** | `Skill.java`<br>`Hero.java`<br>`Enemy.java`<br>`Boss.java` | *(shares `Menu.java` with Member 1: the hero selection screen)* | Skill damage formulas, the Warrior / Mage / Rogue, the four monster kinds (Skeleton → Cyclops → Blaze → Void Guardian), and the Void Dragon with its Flame Breath. Also keeps the **test list** and the **README / report** for the team. |
-| **Member 4** | `Item.java`<br>`Weapon.java`<br>`Armor.java`<br>`Potion.java`<br>`Loot.java` | `InventoryScreen.java` | Items and their stats, the four potions, the four gear tiers, chest loot and shop gear, and the inventory, potion picker and shop screens. (`Treasure.java` is a tiny finished data class.) |
+| **Member 1 (Seng)** | `WorldMap.java`<br>`Area.java`<br>`Game.java` | `Main.java`<br>`Term.java`<br>`Menu.java`<br>`RoomScreen.java` | The dungeon itself: the 5×5 world map and boss distance, the 11×17 rooms with walls and doors, building the whole game, walking, chests, shop and Lost Realm, the combat round, and the screens you see while walking around. |
+| **Member 2 (Zana)** | `Dice.java`<br>`Fighter.java`<br>`Player.java` | Luck and damage rules, defense and guarding, the player's stats, equipment, potions, mana, XP and levels, and the fight screen. |
+| **Member 3 (Sak)** | `Skill.java`<br>`Hero.java`<br>`Enemy.java`<br>`Boss.java` | *(shares `Menu.java` with Member 1: the hero selection screen)* | Skill damage formulas, the Warrior / Mage / Rogue, the four monster kinds (Skeleton → Cyclops → Blaze → Void Guardian), and the Void Dragon with its Flame Breath. Also keeps the **test list** and the **README / report** for the team. |
+| **Member 4 (Nett)** | `Item.java`<br>`Weapon.java`<br>`Armor.java`<br>`Potion.java`<br>`Loot.java` | Items and their stats, the four potions, the four gear tiers, chest loot and shop gear, and the inventory, potion picker and shop screens. (`Treasure.java` is a tiny finished data class.) |
 
 Number of `TODO`s: Member 1 has 25, Member 2 has 22, Member 3 has 15 (plus the paperwork), Member 4 has 25.
 The shares are close to equal; swap a small file between two members if you prefer a different split.
