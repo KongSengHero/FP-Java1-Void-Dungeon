@@ -30,8 +30,8 @@ public abstract class Item {
     public int price;
 
     public Item(String name, int price) {
-        // TODO: Member 4
-        // Store the name and the price.
+       this.name = name;
+       this.price = price;
     }
 
     // Short text with the numbers of this item, shown in lists.
@@ -42,9 +42,7 @@ public abstract class Item {
 
     // True if this item is better than what the player wears now. Only gear can be an upgrade.
     public boolean isUpgradeFor(Player player) {
-        // TODO: Member 4
-        // Items are not upgrades by default. (Weapon and Armor override this.)
-        return true;
+        return false;
     }
 
     // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====

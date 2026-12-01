@@ -34,28 +34,25 @@ public class Weapon extends Item {
 
     public Weapon(String name, int attack, int crit, int price) {
         super(name, price);
-        // TODO: Member 4
-        // Store attack and crit.
+        this.attack = attack;
+        this.crit = crit;
     }
 
     public String stats() {
-        // TODO: Member 4
-        // Return "+" + attack + " ATK, " + crit + "% crit"
-        return "";
+        return "+" + attack + " ATK, " + crit + "% crit";
     }
 
     public String typeName() {
-        // TODO: Member 4
-        return "";
+        return "WEAPON";
     }
 
     // Better if it hits harder, or hits the same but crits more.
     public boolean isUpgradeFor(Player player) {
-        // TODO: Member 4
-        // 1. Weapon current = player.weapon;
-        // 2. If the attack values differ, return attack > current.attack.
-        // 3. Otherwise return crit > current.crit.
-        return false;
+        Weapon current = player.weapon;
+        if (attack != current.attack) {
+            return attack > current.attack;
+         }
+        return crit > current.crit;
     }
 
     // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====
