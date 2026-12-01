@@ -16,7 +16,7 @@ A few options can go after the command, for example `./run.sh --plain`:
 
 ## How to play
 
-Keys work instantly, so you never need to press Enter. If the console cannot do that (some IDE consoles, or Windows without PowerShell), the game notices and asks for Enter after each input. In that mode you can type several keys at once, like `wwdd`.
+Keys work instantly, so you never need to press Enter. That comes from the optional file `src/ui/InstantKeys.java`: without it, or when the console cannot do it (some IDE consoles, or Windows without PowerShell), the game asks for Enter after each input. In that mode you can type several keys at once, like `wwdd`.
 
 While walking, use `w a s d` or the arrow keys. Press `i` for the inventory, `?` for help and `q` to quit. Walking into something uses it: `E` is an enemy, `C` is a chest, `SS` is the Sacred Exchange shop, `RR` is the Lost Realm and `DD` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows every area with the same letters (`S` is the start, a number is how many enemies and chests are left).
 
@@ -26,11 +26,11 @@ In the inventory, pick a numbered item to equip a weapon or armor, or to drink a
 
 ## The rules
 
-**Heroes.** The Warrior has 150 base HP and is built to take hits. The Mage has 100 HP and 120 MP, with cheaper and stronger spells. The Rogue gets an extra 10 percent chance to land a critical hit. Starting armor adds its own HP and defense, and the Mage robes give +3 defense and +20 HP.
+**Heroes.** The Warrior has 140 base HP and is built to take hits. The Mage has 100 HP and 120 MP, with cheaper and stronger spells. The Rogue gets an extra 10 percent chance to land a critical hit. Starting armor adds its own HP and defense, and the Mage robes give +3 defense and +20 HP.
 
 **Inventory.** Your starting gear and everything you find or buy stays in the inventory, and nothing is equipped automatically. Every potion is its own row, and choosing it drinks it. Armor changes your maximum HP, but putting it on does not heal you.
 
-**Fighting.** You and the enemy take turns. Defending doubles your defense against the next hit and also restores something: 12 HP for the Warrior, 15 MP for the Mage, or 5 HP and 5 MP for the Rogue. Skills are based on a normal attack roll, so your weapon and critical hits matter for them too. The hero selection screen shows each skill's mana cost and damage. For example, (1.75x ATK + 18 bonus damage) x (0.80 to 1.20) means the attack roll is multiplied and the bonus added, then the total is multiplied by a random number in that range.
+**Fighting.** You and the enemy take turns. Defending doubles your defense against the next hit and also restores something: 8 HP for the Warrior, 15 MP for the Mage, or 5 HP and 5 MP for the Rogue. Skills are based on a normal attack roll, so your weapon and critical hits matter for them too. The hero selection screen shows each skill's mana cost and damage. For example, (1.75x ATK + 18 bonus damage) x (0.80 to 1.20) means the attack roll is multiplied and the bonus added, then the total is multiplied by a random number in that range.
 
 **Potions.** There are four kinds. The Healing Potion gives 110 HP, the Mana Potion gives 60 MP, the Mixed Potion gives 75 HP and 30 MP, and the Great Potion gives 140 HP and 55 MP. Chests mostly drop the Mixed and single-stat ones, and Great Potions are rare. The Sacred Exchange sells all four.
 
@@ -75,7 +75,8 @@ src/
     Loot.java            potion odds, chest contents and which gear tier the shop sells
     Treasure.java        a small holder for what a chest contains
   ui/                  what the player sees, with no game rules in it
-    Term.java            colors, bars, drawing and reading single key presses
+    Term.java            colors, bars, drawing the screen and reading keys (typed, then Enter)
+    InstantKeys.java     optional, made with AI: reads single key presses so Enter is not needed
     MenuScreen.java      title screen, hero selection and the ending
     GameScreen.java      the main screen with status bar, room, minimap and rewards
     FightingScreen.java  the fight screen

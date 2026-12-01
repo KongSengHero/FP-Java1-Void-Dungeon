@@ -11,7 +11,7 @@ This started as a four person exercise: the structure of every class was given, 
 | Sak | Skill, Hero, Enemy, Boss | the hero selection part of MenuScreen, plus the README |
 | Nett | Item, Weapon, Armor, Potion, Gear, Loot | InventoryScreen, PotionScreen, ShopScreen |
 
-Treasure is a tiny data class and does not belong to anyone in particular. Term.java (colors, clearing the screen, reading single key presses) was made with AI help so the game plays smoothly in a terminal; nobody presents it. The screens were handed to us finished, but each person still owns theirs, which means reading it, running it, and being able to say how it uses their classes.
+Treasure is a tiny data class and does not belong to anyone in particular. Term.java (colors, drawing the screen, reading typed keys) is ours. InstantKeys.java was made with AI so keys react without pressing Enter; it is optional (delete it and the game asks for Enter), and nobody presents it. The screens were handed to us finished, but each person still owns theirs, which means reading it, running it, and being able to say how it uses their classes.
 
 ## How the code is organized
 
@@ -25,7 +25,7 @@ src/
   fighting/    Fighter, Enemy, Boss, Dice, Fight (Zana, Sak, Seng)
   materials/   Item, Weapon, Armor, Potion, Gear (Nett)
   looting/     Loot, Treasure                  (Nett)
-  ui/          Term, MenuScreen, GameScreen, HelpScreen, FightingScreen,
+  ui/          Term, InstantKeys (AI, optional), MenuScreen, GameScreen, HelpScreen, FightingScreen,
                InventoryScreen, PotionScreen, ShopScreen
 ```
 
@@ -40,7 +40,7 @@ To play, double-click `run.bat` on Windows or run `./run.sh` on Mac and Linux. I
 To compile and run by hand:
 
 ```powershell
-javac -d out -sourcepath src src/Main.java
+javac -encoding UTF-8 -d out -sourcepath src src/Main.java src/ui/InstantKeys.java
 java -cp out Main
 ```
 

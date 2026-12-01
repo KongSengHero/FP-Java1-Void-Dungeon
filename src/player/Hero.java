@@ -5,7 +5,7 @@ import materials.Gear;
 import materials.Weapon;
 
 public class Hero {
-    public static final Hero WARRIOR = new Hero("Warrior", "Heavy armor, huge health and crushing strikes.", 150, 40, 18, 12, 0, 12, 0, Skill.SHIELD_SLAM, Skill.WHIRLWIND);
+    public static final Hero WARRIOR = new Hero("Warrior", "Heavy armor, huge health and crushing strikes.", 140, 40, 15, 11, 0, 8, 0, Skill.SHIELD_SLAM, Skill.WHIRLWIND);
     public static final Hero MAGE = new Hero("Mage", "Arcane specialist: stronger spells, high mana and improved durability.", 100, 120, 24, 6, 0, 0, 15, Skill.FIREBALL, Skill.FROST_NOVA);
     public static final Hero ROGUE = new Hero("Rogue", "Fast and deadly: +10% critical hit chance.", 110, 65, 20, 8, 10, 5, 5, Skill.SHADOW_STRIKE, Skill.POISON_DART);
 
@@ -36,7 +36,7 @@ public class Hero {
         this.armor = Gear.armor(name, 0);
     }
 
-    // Text for how much HP and mana Defend restores, for example "+12 HP" or "+5 HP, +5 MP".
+    // Text for how much HP and mana Defend restores, for example "+8 HP" or "+5 HP, +5 MP".
     public String defendBonus() {
         if (defendHp > 0 && defendMana > 0) return "+" + defendHp + " HP, +" + defendMana + " MP";
         if (defendHp > 0) return "+" + defendHp + " HP";

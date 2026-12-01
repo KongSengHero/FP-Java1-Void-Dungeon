@@ -12,7 +12,7 @@ public class Gear {
 
     private static final Map<String, W[]> WEAPONS = Map.of(
             "Warrior", new W[]{
-                    new W("Rusty Claymore", 8, 4, 25),
+                    new W("Rusty Claymore", 7, 4, 25),
                     new W("Iron Claymore", 14, 8, 110),
                     new W("Obsidian Claymore", 24, 12, 220),
                     new W("Void Greatsword", 38, 20, 320)},

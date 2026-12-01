@@ -9,7 +9,7 @@ public class Boss extends Enemy {
     public boolean heavyNext; // true = Flame Breath comes next turn (the screen shows a warning)
 
     public Boss() {
-        super("Void Dragon", 440, 35, 20, 400, 300);
+        super("Void Dragon", 520, 40, 25, 400, 300);
         swing = 0.20;
     }
 
