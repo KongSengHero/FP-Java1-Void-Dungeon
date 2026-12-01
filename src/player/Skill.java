@@ -1,5 +1,8 @@
 
-package model;
+package player;
+
+import fighting.Dice;
+import fighting.Fighter;
 
 public class Skill {
     // name mana multiplier bonus defenseScale swing

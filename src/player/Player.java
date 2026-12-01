@@ -1,4 +1,10 @@
-package model;
+package player;
+
+import fighting.Fighter;
+import materials.Armor;
+import materials.Item;
+import materials.Potion;
+import materials.Weapon;
 
 import java.util.ArrayList;
 import java.util.List;

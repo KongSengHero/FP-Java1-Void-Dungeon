@@ -1,4 +1,15 @@
-import model.*;
+import fighting.Boss;
+import fighting.Enemy;
+import fighting.Fighter;
+import looting.Loot;
+import materials.Armor;
+import materials.Item;
+import materials.Potion;
+import materials.Weapon;
+import player.Hero;
+import player.Player;
+import player.Skill;
+import world.Game;
 import java.util.Random;
 
 public class FeatureTest {

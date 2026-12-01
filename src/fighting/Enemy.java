@@ -1,4 +1,4 @@
-package model;
+package fighting;
 
 import java.util.Random;
 

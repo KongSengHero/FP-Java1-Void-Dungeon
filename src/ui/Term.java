@@ -1,6 +1,7 @@
 package ui;
 
-import model.Hero;
+import player.Hero;
+
 import java.io.*;
 import java.nio.charset.Charset;
 import java.util.*;

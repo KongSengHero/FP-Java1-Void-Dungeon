@@ -1,4 +1,4 @@
-package model;
+package fighting;
 
 public class Fighter {
     public String name;

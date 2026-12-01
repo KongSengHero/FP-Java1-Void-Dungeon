@@ -1,6 +1,10 @@
 package ui;
 
-import model.*;
+import player.Hero;
+import player.Player;
+import player.Skill;
+import world.Game;
+
 import static ui.Term.*;
 
 // The title screen, the hero selection screen and the ending screen.

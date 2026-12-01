@@ -1,4 +1,6 @@
-package model;
+package materials;
+
+import player.Player;
 
 public class Weapon extends Item {
     public int attack;

@@ -1,4 +1,6 @@
-package model;
+package fighting;
+
+import player.Skill;
 
 public class Boss extends Enemy {
     private int turnsSinceBreath = 0;

@@ -1,4 +1,8 @@
-package model;
+package looting;
+
+import materials.Armor;
+import materials.Potion;
+import materials.Weapon;
 
 import java.util.Random;
 

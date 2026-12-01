@@ -1,6 +1,11 @@
 package ui;
 
-import model.*;
+import materials.Item;
+import materials.Potion;
+import player.Player;
+import world.Area;
+import world.Game;
+
 import java.util.ArrayList;
 import java.util.List;
 import static ui.Term.*;

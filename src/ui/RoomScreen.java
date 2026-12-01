@@ -1,6 +1,11 @@
 package ui;
 
-import model.*;
+import player.Player;
+import player.Skill;
+import world.Area;
+import world.Game;
+import world.WorldMap;
+
 import static ui.Term.*;
 
 // The main screen while walking around the dungeon.

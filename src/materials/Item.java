@@ -1,4 +1,6 @@
-package model;
+package materials;
+
+import player.Player;
 
 public abstract class Item {
     public String name;

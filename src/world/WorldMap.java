@@ -1,4 +1,4 @@
-package model;
+package world;
 
 import java.util.ArrayDeque;
 import java.util.Arrays;

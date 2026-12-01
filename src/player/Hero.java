@@ -1,4 +1,7 @@
-package model;
+package player;
+
+import materials.Armor;
+import materials.Weapon;
 
 public class Hero {
     public static final Hero WARRIOR = makeWarrior();

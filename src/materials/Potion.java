@@ -1,4 +1,4 @@
-package model;
+package materials;
 
 public class Potion extends Item {
     public int healHp;

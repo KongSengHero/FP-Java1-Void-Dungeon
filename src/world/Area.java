@@ -1,4 +1,11 @@
-package model;
+package world;
+
+import fighting.Boss;
+import fighting.Enemy;
+import looting.Loot;
+import looting.Treasure;
+import materials.Item;
+import materials.Potion;
 
 import java.util.ArrayList;
 import java.util.Collections;

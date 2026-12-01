@@ -1,4 +1,5 @@
-import model.*;
+import player.Hero;
+import world.Game;
 import ui.*;
 import java.util.Random;
 

@@ -1,6 +1,9 @@
 package ui;
 
-import model.*;
+import fighting.Enemy;
+import player.Player;
+import world.Game;
+
 import static ui.Term.*;
 
 // The fight screen. Shows both fighters and asks the player for an action each turn.
