@@ -3,23 +3,22 @@ import world.Game;
 import ui.*;
 import java.util.Random;
 
-// Entry point of the Void-Dungeon game.
+// Void Dungeon Starts Here 
 public class Main {
-    // Starts the game: reads the options, then shows the menu and runs games until the player quits.
     public static void main(String[] args) {
+        // Quick Setup 
         boolean plain = false, lines = false;
-        Long seed = null;
-        for (int i = 0; i < args.length; i++) {
-            if (args[i].equals("--plain")) plain = true;
-            else if (args[i].equals("--lines")) lines = true;
-            else if (args[i].equals("--seed") && i + 1 < args.length) seed = Long.parseLong(args[++i]);
+        for (String arg : args) {
+            if (arg.equals("--plain")) plain = true;
+            else if (arg.equals("--lines")) lines = true;
         }
         Term.setup(plain, lines);
-
+        
+        // Game Loop 
         while (MenuScreen.title()) {
             Hero hero = MenuScreen.chooseHero();
             if (hero == null) continue;
-            Game game = new Game(seed == null ? new Random() : new Random(seed), hero);
+            Game game = new Game(new Random(), hero);
             if (new GameScreen(game).play()) MenuScreen.ending(game);
         }
     }

@@ -55,12 +55,10 @@ public class Game {
         map = Worlds.MAPS[rnd.nextInt(Worlds.MAPS.length)];
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
-                if (!isArea(r, c))
-                    continue;
+                if (!isArea(r, c)) continue;
                 String[][] list = Worlds.roomsFor(map[r].charAt(c));
                 boolean[] doors = new boolean[4]; // true = an area lies on that side
-                for (int d = 0; d < 4; d++)
-                    doors[d] = isArea(r + DR[d], c + DC[d]);
+                for (int d = 0; d < 4; d++) doors[d] = isArea(r + DR[d], c + DC[d]);
                 areas[r][c] = new Area(list[rnd.nextInt(list.length)], doors);
                 if (map[r].charAt(c) == 'S') {
                     startRow = r;
@@ -72,8 +70,7 @@ public class Game {
 
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
-                if (map[r].charAt(c) == 'H')
-                    areas[r][c].shopStock = Loot.shopStock(hero, dist[r][c], rnd);
+                if (map[r].charAt(c) == 'H') areas[r][c].shopStock = Loot.shopStock(hero, dist[r][c], rnd);
             }
         }
 
@@ -88,8 +85,7 @@ public class Game {
     // Breadth-first search: walks out from the start area one step at a time and
     // writes down how many steps each area is from the start.
     private void measureDistances() {
-        for (int[] row : dist)
-            Arrays.fill(row, -1);
+        for (int[] row : dist) Arrays.fill(row, -1);
         ArrayDeque<int[]> queue = new ArrayDeque<int[]>();
         dist[startRow][startCol] = 0;
         queue.add(new int[] { startRow, startCol });
@@ -121,8 +117,7 @@ public class Game {
 
     // Tries to walk one step. d = 0 north, 1 east, 2 south, 3 west.
     public void move(int d) {
-        if (gameOver || won || fight != null)
-            return;
+        if (gameOver || won || fight != null) return;
         Area area = currentArea();
         int newRow = playerRow + DR[d];
         int newCol = playerCol + DC[d];
@@ -131,26 +126,19 @@ public class Game {
         if (spot == '.') {
             playerRow = newRow;
             playerCol = newCol;
-        } else if (spot == '+') {
-            // Through the door into the next area in that direction.
-            enter(areaRow + DR[d], areaCol + DC[d]);
-        } else if (spot != '#' && spot != ' ') {
-            interact(area, spot, newRow, newCol);
         }
+        else if (spot == '+') enter(areaRow + DR[d], areaCol + DC[d]);
+        else if (spot != '#' && spot != ' ') interact(area, spot, newRow, newCol);
     }
 
     // The player walked into something: start a fight, open a chest, enter the shop
     // or the Lost Realm. Enemies and chests are rolled now; farther areas give stronger ones.
     private void interact(Area area, char spot, int r, int c) {
         int distance = dist[areaRow][areaCol];
-        if (spot == 'E')
-            startFight(Enemy.create(distance, rnd), r, c);
-        else if (spot == 'D')
-            startFight(new Boss(), r, c);
-        else if (spot == 'C')
-            openChest(Loot.rollChest(player.hero, distance, rnd), area, r, c);
-        else if (spot == 'S')
-            inShop = true;
+        if (spot == 'E') startFight(Enemy.create(distance, rnd), r, c);
+        else if (spot == 'D') startFight(new Boss(), r, c);
+        else if (spot == 'C') openChest(Loot.rollChest(player.hero, distance, rnd), area, r, c);
+        else if (spot == 'S') inShop = true;
         else if (spot == 'R' && !area.realmUsed) {
             area.realmUsed = true;
             player.enterLostRealm();
@@ -175,9 +163,8 @@ public class Game {
         }
         player.gold += enemy.goldReward;
         player.gainXp(enemy.xp);
-        if (enemy instanceof Boss) {
-            won = true;
-        } else {
+        if (enemy instanceof Boss) won = true;
+        else {
             currentArea().grid[fightRow][fightCol] = '.';
             kills++;
         }
@@ -186,8 +173,7 @@ public class Game {
     // Gives the player the gold and item of the chest and removes the chest.
     private void openChest(Treasure treasure, Area area, int r, int c) {
         player.gold += treasure.gold;
-        if (treasure.item != null)
-            player.inventory.add(treasure.item);
+        if (treasure.item != null) player.inventory.add(treasure.item);
         lastChest = treasure;
         area.grid[r][c] = '.';
     }
@@ -197,12 +183,10 @@ public class Game {
     public boolean buy(int index) {
         Area area = currentArea();
         Item item = area.shopStock.get(index);
-        if (player.gold < item.price)
-            return false;
+        if (player.gold < item.price) return false;
         player.gold -= item.price;
         player.inventory.add(item);
-        if (!(item instanceof Potion))
-            area.shopStock.remove(index);
+        if (!(item instanceof Potion)) area.shopStock.remove(index);
         return true;
     }
 }

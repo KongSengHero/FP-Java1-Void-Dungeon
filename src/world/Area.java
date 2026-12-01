@@ -30,8 +30,7 @@ public class Area {
                 String tile = picture[r].substring(2 * c, 2 * c + 2);
                 grid[r][c] = LETTERS.charAt(Arrays.asList(DRAWN).indexOf(tile));
                 int side = r == 0 ? 0 : c == grid[r].length - 1 ? 1 : r == picture.length - 1 ? 2 : 3;
-                if (grid[r][c] == '+' && !doors[side])
-                    grid[r][c] = '#';
+                if (grid[r][c] == '+' && !doors[side]) grid[r][c] = '#';
                 if (grid[r][c] == '@') {
                     spawnRow = r;
                     spawnCol = c;

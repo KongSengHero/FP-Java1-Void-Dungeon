@@ -36,8 +36,7 @@ public class Fight {
     // Uses skill 0 or 1 of the hero. Does nothing if there is not enough mana.
     public void useSkill(int skillNumber) {
         Skill skill = player.hero.skills[skillNumber];
-        if (!player.spendMana(skill.mana))
-            return;
+        if (!player.spendMana(skill.mana)) return;
         startRound();
         dealt = enemy.takeDamage(skill.damage(player));
         crit = player.crit;
@@ -56,8 +55,7 @@ public class Fight {
 
     // Drinks the potion at this inventory position. Does nothing if it would not help.
     public void drinkPotion(int inventoryIndex) {
-        if (!player.canUsePotion(inventoryIndex))
-            return;
+        if (!player.canUsePotion(inventoryIndex)) return;
         startRound();
         player.usePotion(inventoryIndex);
         endRound();
@@ -77,8 +75,7 @@ public class Fight {
     private void endRound() {
         healed = player.hp - hpBefore;
         manaGained = Math.max(0, player.mana - manaBefore);
-        if (enemy.isDead())
-            return;
+        if (enemy.isDead()) return;
         blocked = player.guarding;
         taken = enemy.act(player);
         blocked = blocked && taken > 0;

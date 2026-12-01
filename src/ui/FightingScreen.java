@@ -3,6 +3,7 @@ package ui;
 import fighting.Boss;
 import fighting.Enemy;
 import fighting.Fight;
+import materials.Potion;
 import player.Player;
 import player.Skill;
 
@@ -27,7 +28,11 @@ public class FightingScreen {
                 int potionIndex = PotionScreen.choose(p);
                 if (potionIndex < 0) continue;
                 if (!p.canUsePotion(potionIndex)) last = paint(RED, "That ⚱ cannot restore HP or MP right now.");
-                else fight.drinkPotion(potionIndex);
+                else {
+                    Potion potion = (Potion) p.inventory.get(potionIndex);
+                    fight.drinkPotion(potionIndex);
+                    if (potion.isBoost()) last = paint(ORANGE, potion.name + ": " + potion.stats());
+                }
             }
             else if (c == '1') fight.attack();
             else if (c == '2' || c == '3') {

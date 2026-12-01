@@ -31,8 +31,7 @@ public class Enemy extends Fighter {
         this(NAMES[kind], 40 + 20 * distance + rnd.nextInt(6), 10 + 4 * distance, 3 + 2 * distance, 20 + 15 * distance, 5 + 13 * distance + rnd.nextInt(5));
         this.kind = kind;
         swing = SWING[kind];
-        if (kind == VOID_GUARDIAN)
-            baseCrit = 25;
+        if (kind == VOID_GUARDIAN) baseCrit = 25;
     }
 
     // Picks a kind for an area: easy enemies near the start, harder ones farther
@@ -46,12 +45,9 @@ public class Enemy extends Fighter {
 
     // The enemy takes its turn against the target. Returns the damage dealt.
     public int act(Fighter target) {
-        if (kind == SKELETON && hp < maxHp / 2 && Dice.chance(20))
-            return guard();
-        if (kind == CYCLOPS && hp < maxHp * 0.4 && Dice.chance(40))
-            return healSelf();
-        if (kind == VOID_GUARDIAN && hp < maxHp * 0.4 && Dice.chance(25))
-            return guard();
+        if (kind == SKELETON && hp < maxHp / 2 && Dice.chance(20)) return guard();
+        if (kind == CYCLOPS && hp < maxHp * 0.4 && Dice.chance(40)) return healSelf();
+        if (kind == VOID_GUARDIAN && hp < maxHp * 0.4 && Dice.chance(25)) return guard();
         return hit(target);
     }
 

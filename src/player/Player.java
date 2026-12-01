@@ -52,9 +52,7 @@ public class Player extends Fighter {
     public int potionCount() {
         int count = 0;
         for (Item item : inventory) {
-            if (item instanceof Potion) {
-                count++;
-            }
+            if (item instanceof Potion) count++;
         }
         return count;
     }
@@ -62,9 +60,7 @@ public class Player extends Fighter {
     // Puts on the weapon or armor at this inventory position. Returns false if it
     // is not gear.
     public boolean equipItem(int inventoryIndex) {
-        if (inventoryIndex < 0 || inventoryIndex >= inventory.size()) {
-            return false;
-        }
+        if (inventoryIndex < 0 || inventoryIndex >= inventory.size()) return false;
         Item item = inventory.get(inventoryIndex);
         if (item instanceof Weapon) {
             weapon = (Weapon) item;
@@ -83,14 +79,11 @@ public class Player extends Fighter {
     // True if the item at this position is a potion that would restore something
     // right now.
     public boolean canUsePotion(int inventoryIndex) {
-        if (inventoryIndex < 0 || inventoryIndex >= inventory.size()) {
-            return false;
-        }
+        if (inventoryIndex < 0 || inventoryIndex >= inventory.size()) return false;
         Item item = inventory.get(inventoryIndex);
-        if (!(item instanceof Potion)) {
-            return false;
-        }
+        if (!(item instanceof Potion)) return false;
         Potion potion = (Potion) item;
+        if (potion.isBoost()) return true;
         boolean helpsHp = potion.healHp > 0 && hp < maxHp;
         boolean helpsMana = potion.mana > 0 && mana < maxMana;
         return helpsHp || helpsMana;
@@ -99,12 +92,12 @@ public class Player extends Fighter {
     // Drinks the potion at this position and removes it from the inventory. Returns
     // false if it cannot be used.
     public boolean usePotion(int inventoryIndex) {
-        if (!canUsePotion(inventoryIndex)) {
-            return false;
-        }
+        if (!canUsePotion(inventoryIndex)) return false;
         Potion potion = (Potion) inventory.remove(inventoryIndex);
         heal(potion.healHp);
         restoreMana(potion.mana);
+        attack += potion.atkBoost;   // base stats, so the boost stays after gear changes and level-ups
+        defense += potion.defBoost;
         return true;
     }
 
@@ -115,9 +108,7 @@ public class Player extends Fighter {
     // Pays mana for a skill. Returns false (and pays nothing) if there is not
     // enough.
     public boolean spendMana(int amount) {
-        if (mana < amount) {
-            return false;
-        }
+        if (mana < amount) return false;
         mana -= amount;
         return true;
     }

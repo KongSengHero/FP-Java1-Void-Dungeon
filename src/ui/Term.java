@@ -16,17 +16,17 @@ public class Term {
     private static final StringBuilder frame = new StringBuilder();
     private static final ArrayDeque<Character> pending = new ArrayDeque<Character>();
     private static final Scanner IN = new Scanner(System.in);
-
+    
     // Reads single key presses without Enter. Set by InstantKeys.start(); null = use Enter.
     static InstantReader instantKeys = null;
-
+    
     // What InstantKeys has to offer: read one key, and forget keys pressed earlier.
     interface InstantReader {
         char read();
         void drain();
     }
     
-    // Chooses colors and key reading mode from the command-line options and the console.
+    // Setting Up The User Terminal | Check If It Support Colors & Emojis 
     public static void setup(boolean plain, boolean enterMode) {
         colors = !plain && System.getenv("NO_COLOR") == null;
         try {
@@ -40,6 +40,8 @@ public class Term {
             try { new ProcessBuilder("cmd", "/c", "").inheritIO().start().waitFor(); }
             catch (Exception e) { colors = false; }
         }
+        
+        // AI HELPED US HERE FOR QUICK AUTO ENTER KEY!!! 
         if (!enterMode) {
             System.out.print("Starting...");
             try {
@@ -49,7 +51,7 @@ public class Term {
             }
         }
     }
-    
+
     // Starts a new screen (the text is shown when key() or pause() is called).
     public static void clearAll() {
         frame.setLength(0);
@@ -60,7 +62,7 @@ public class Term {
     public static void println(String line) {
         frame.append(line).append('\n');
     }
-    
+
     // Adds an empty line.
     public static void println() { println(""); }
 
@@ -90,7 +92,7 @@ public class Term {
     }
 
 
-    // Draws a bar like [#####-----] filled according to value / max.
+    // Draws a bar like ■■■■■■■■■■■ filled according to value / max.
     public static String bar(int value, int max, int width, String color) {
         int filled = max == 0 ? 0 : (int) ((long) width * value / max);
         if (value > 0 && filled == 0) filled = 1;
@@ -110,13 +112,6 @@ public class Term {
         if (key == 'n' && page + 1 < pages) return page + 1;
         if (key == 'b' && page > 0) return page - 1;
         return page;
-    }
-
-    // The three help lines about paging, shown under inventory and potion lists.
-    public static void printPageKeys() {
-        println(dim("n: next page"));
-        println(dim("b: last page"));
-        println(dim("q: close"));
     }
 
     // True for the keys that close a list or screen.

@@ -46,8 +46,7 @@ public class GameScreen {
                 Enemy enemy = game.fight.enemy;
                 FightingScreen.run(game.fight);
                 game.endFight();
-                notice = paint(YELLOW, "+" + enemy.goldReward + " ⛁") + "   " + paint(MAGENTA, "+" + enemy.xp + " XP")
-                        + (game.player.level > level ? "   " + paint(GREEN, "Level up!") : "");
+                notice = paint(YELLOW, "+" + enemy.goldReward + " ⛁") + "   " + paint(MAGENTA, "+" + enemy.xp + " XP") + (game.player.level > level ? "   " + paint(GREEN, "Level up!") : "");
             }
             else if (game.inShop) {
                 ShopScreen.run(game);

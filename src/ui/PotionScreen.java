@@ -37,7 +37,9 @@ public class PotionScreen {
             }
             println();
             println(dim("1-8: use ⚱"));
-            printPageKeys();
+            println(dim("n: next page"));
+            println(dim("b: last page"));
+            println(dim("q: close"));
 
             char key = key();
             if (isClose(key)) return -1;

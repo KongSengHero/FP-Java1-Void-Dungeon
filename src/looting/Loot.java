@@ -53,13 +53,15 @@ public class Loot {
         return 1;
     }
 
-    // What the shop sells: all four potions, one weapon and one armor.
+    // What the shop sells: all six potions, one weapon and one armor.
     public static List<Item> shopStock(Hero hero, int distance, Random rnd) {
         List<Item> stock = new ArrayList<Item>();
         stock.add(Potion.healing());
         stock.add(Potion.mana());
         stock.add(Potion.mixed());
         stock.add(Potion.great());
+        stock.add(Potion.damage());
+        stock.add(Potion.defense());
         stock.add(Gear.weapon(hero.name, shopTier(distance, rnd)));
         stock.add(Gear.armor(hero.name, shopTier(distance, rnd)));
         return stock;

@@ -24,9 +24,7 @@ public class ShopScreen {
             for (int i = 0; i < shop.shopStock.size(); i++) {
                 Item it = shop.shopStock.get(i);
                 String note = "";
-                if (!(it instanceof Potion)) {
-                    note = it.isUpgradeFor(p) ? "upgrade" : "not an upgrade";
-                }
+                if (!(it instanceof Potion)) note = it.isUpgradeFor(p) ? "upgrade" : "not an upgrade";
                 String line = String.format("%d  %-16s %-18s %4d ⛁   %s", i + 1, it.name, it.stats(), it.price, note);
                 println(dimUnless(p.gold >= it.price, line));
             }

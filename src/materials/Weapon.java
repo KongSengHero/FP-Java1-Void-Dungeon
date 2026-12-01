@@ -19,8 +19,7 @@ public class Weapon extends Item {
     // Better if it hits harder, or hits the same but crits more.
     public boolean isUpgradeFor(Player player) {
         Weapon current = player.weapon;
-        if (attack != current.attack)
-            return attack > current.attack;
+        if (attack != current.attack) return attack > current.attack;
         return crit > current.crit;
     }
 }

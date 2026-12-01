@@ -39,12 +39,8 @@ public class Skill {
     // Example: "Fireball (18 MP): (1.75x ATK + 18 bonus damage) x (0.80 to 1.20)"
     public String info() {
         String text = multiplier + "x ATK";
-        if (bonus > 0) {
-            text = text + " + " + bonus + " bonus damage";
-        }
-        if (defenseScale > 0) {
-            text = text + " + " + defenseScale + "x DEF";
-        }
+        if (bonus > 0) text = text + " + " + bonus + " bonus damage";
+        if (defenseScale > 0) text = text + " + " + defenseScale + "x DEF";
 
         // The final swing multiplies the whole total by a random number in this range.
         return name + " (" + mana + " MP): (" + text + ") x (" + String.format(java.util.Locale.ROOT, "%.2f to %.2f", 1 - swing, 1 + swing) + ")";

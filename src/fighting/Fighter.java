@@ -36,18 +36,14 @@ public class Fighter {
     public int attackDamage() {
         int damage = Dice.vary(getAttack(), swing);
         crit = Dice.chance(critChance());
-        if (crit) {
-            damage = (int) Math.round(damage * critMult);
-        }
+        if (crit) damage = (int) Math.round(damage * critMult);
         return damage;
     }
 
     // Lowers hp by the incoming damage minus half the defense (guarding doubles the defense). Returns the damage taken.
     public int takeDamage(int incoming) {
         int defenseUsed = getDefense();
-        if (guarding) {
-            defenseUsed = defenseUsed * 2;
-        }
+        if (guarding) defenseUsed = defenseUsed * 2;
         int damage = Math.max(1, incoming - defenseUsed / 2);
         guarding = false;
         hp = Math.max(0, hp - damage);

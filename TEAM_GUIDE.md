@@ -1,7 +1,5 @@
 # Void-Dungeon Team Guide
 
-This started as a four person exercise: the structure of every class was given, and each of us filled in the logic. That work is done and the game is finished and playable. This guide now records who built what, how the code is laid out, and what each of us should be ready to explain in the demo.
-
 ## Who built what
 
 | Member | Classes written | Screens owned |
@@ -44,19 +42,15 @@ javac -encoding UTF-8 -d out -sourcepath src src/Main.java src/ui/InstantKeys.ja
 java -cp out Main
 ```
 
-## What to be ready to explain in the demo
+## Quick Presentation Roles 
 
-Seng should be able to describe how Game builds the dungeon and what happens when the player walks into a wall, a door, a chest or an enemy. Seng should also explain how each area on the fixed map in Worlds gets a room from its list, how the map maker builds rooms from noise, how the breadth first search measures distances, how Fight plays one round, and what GameScreen puts on the screen.
+1. [Seng] Introduction about Void Dungeon 
+2. [Seng] World Building & Terminal UI
+3. [Nett] Items & Loot
+4. [Sak] Heroes & Enemies 
+5. [Zana] Fighting Mechanic
+6. [Seng] Summary
 
-Zana should explain the damage formula in takeDamage and what guarding changes, how gainXp can level you up twice in one go, and how Dice.vary adds a little randomness.
+7. [Sak or Nett] Demo
 
-Sak should explain how a Skill works out its damage, how Enemy.create picks an enemy kind from the distance to the start, and how the Void Dragon announces its Flame Breath and gets enraged at low HP.
-
-Nett should explain the gear stats in Gear and how Loot picks a tier, how isUpgradeFor compares two pieces of gear, why potions stay in the shop while gear is sold once, and how InventoryScreen pages through the inventory.
-
-Everyone should also be able to say in one sentence what the other three parts of the game do.
-
-## Before the demo
-
-- The game starts, and I can finish a fight, buy something and use the Lost Realm.
-- I can explain every method that has my name on it without reading from the code.
+8. Q&A

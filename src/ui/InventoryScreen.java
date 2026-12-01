@@ -44,7 +44,9 @@ public class InventoryScreen {
             println();
             println(message);
             println(dim("1-8: select/use item"));
-            printPageKeys();
+            println(dim("n: next page"));
+            println(dim("b: last page"));
+            println(dim("q: close"));
 
             char key = key();
             if (isClose(key)) return;
@@ -61,9 +63,9 @@ public class InventoryScreen {
                 if (p.usePotion(inventoryIndex)) {
                     int hpRestored = p.hp - hpBefore;
                     int manaRestored = p.mana - manaBefore;
-                    String restored = (hpRestored > 0 ? "+" + hpRestored + " HP" : "")
+                    String restored = ((Potion) selected).isBoost() ? ((Potion) selected).stats() : ((hpRestored > 0 ? "+" + hpRestored + " HP" : "")
                             + (hpRestored > 0 && manaRestored > 0 ? ", " : "")
-                            + (manaRestored > 0 ? "+" + manaRestored + " MP" : "");
+                            + (manaRestored > 0 ? "+" + manaRestored + " MP" : ""));
                     message = paint(GREEN, "Used " + selected.name + ": " + restored + ".");
                 } else {
                     message = paint(RED, "That potion cannot restore HP or MP right now.");
