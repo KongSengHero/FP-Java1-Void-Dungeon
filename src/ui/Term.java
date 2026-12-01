@@ -7,19 +7,18 @@ import java.util.*;
 
 // Everything about the console: colors, drawing a screen and reading key presses.
 public class Term {
-    public static final String RED = "91", GREEN = "92", YELLOW = "93", BLUE = "94", MAGENTA = "95",
-            CYAN = "96", WHITE = "97", GRAY = "90", BROWN = "33", ORANGE = "38;5;208";
+    public static final String RED = "91", GREEN = "92", YELLOW = "93", BLUE = "94", MAGENTA = "95", CYAN = "96", WHITE = "97", GRAY = "90", BROWN = "33", ORANGE = "38;5;208";
     public static final char ENTER = '\n', ESC = 27;
-
+    
     public static boolean colors = true;
     public static boolean ascii = false;
-
+    
     private static final StringBuilder frame = new StringBuilder();
     private static final ArrayDeque<Character> pending = new ArrayDeque<Character>();
     private static final Scanner IN = new Scanner(System.in);
     private static boolean instant = false;
     private static BufferedReader keyReader;
-
+    
     // Chooses colors and key reading mode from the command-line options and the console.
     public static void setup(boolean plain, boolean enterMode) {
         colors = !plain && System.getenv("NO_COLOR") == null;
@@ -27,39 +26,32 @@ public class Term {
             String encoding = System.getProperty("stdout.encoding", System.getProperty("sun.stdout.encoding"));
             Charset out = encoding == null ? Charset.defaultCharset() : Charset.forName(encoding);
             ascii = plain || !out.newEncoder().canEncode('█');
-        } catch (Exception e) {
-            ascii = true;
         }
+        catch (Exception e) { ascii = true; }
         boolean windows = System.getProperty("os.name").startsWith("Windows");
         if (colors && windows) {
-            try {
-                new ProcessBuilder("cmd", "/c", "").inheritIO().start().waitFor();
-            } catch (Exception e) {
-                colors = false;
-            }
+            try { new ProcessBuilder("cmd", "/c", "").inheritIO().start().waitFor(); }
+            catch (Exception e) { colors = false; }
         }
         if (!enterMode) {
             System.out.print("Starting...");
             instant = windows ? startWindowsKeys() : startUnixKeys();
         }
     }
-
-
+    
     // Starts a new screen (the text is shown when key() or pause() is called).
     public static void clear() {
         frame.setLength(0);
         frame.append(colors ? "\033[H" : "\n" + rule(40) + "\n\n");
     }
-
+    
     // Adds one line to the screen being built.
     public static void println(String line) {
         frame.append(line).append(colors ? "\033[K" : "").append('\n');
     }
-
+    
     // Adds an empty line.
-    public static void println() {
-        println("");
-    }
+    public static void println() { println(""); }
 
     // Prints everything built so far in one go.
     private static void show() {

@@ -21,27 +21,28 @@ public class RoomScreen {
             if (key == 'q') {
                 if (confirmQuit()) return false;
                 continue;
-            } else if (key == 'i') {
+            }
+            else if (key == 'i') {
                 InventoryScreen.run(game);
                 notice = "";
                 continue;
-            } else if (key == '?') {
+            }
+            else if (key == '?') {
                 help();
                 continue;
-            } else if ("wdsa".indexOf(key) >= 0) {
-                game.move("wdsa".indexOf(key));
-            } else {
-                continue;
             }
+            else if ("wdsa".indexOf(key) >= 0) game.move("wdsa".indexOf(key));
+            else continue;
+            
             if (game.fighting != null) {
                 CombatScreen.run(game);
                 notice = gained(before, false);
-            } else if (game.inShop) {
+            }
+            else if (game.inShop) {
                 InventoryScreen.shop(game);
                 notice = "";
-            } else {
-                notice = gained(before, true);
             }
+            else notice = gained(before, true);
         }
         return true;
     }
@@ -57,9 +58,7 @@ public class RoomScreen {
                 + "   Gold " + paint(YELLOW, "" + p.gold) + "   Potions " + paint(GREEN, "" + p.potionCount()));
         println();
         String[] map = minimap();
-        for (int r = 0; r < Area.ROWS; r++) {
-            println("  " + row(r) + (r < map.length ? "     " + map[r] : ""));
-        }
+        for (int r = 0; r < Area.ROWS; r++) println("  " + row(r) + (r < map.length ? "     " + map[r] : ""));
         println();
         println("  " + notice);
         println("  " + dim("wasd or arrows: move   i: inventory   ?: help   q: quit"));
@@ -86,9 +85,7 @@ public class RoomScreen {
     }
 
     // The door symbol.
-    private static String door() {
-        return ascii ? "::" : "░░";
-    }
+    private static String door() { return ascii ? "::" : "░░"; }
 
 
     // Builds the small map of all areas shown on the right.

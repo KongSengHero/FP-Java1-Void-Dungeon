@@ -1,4 +1,3 @@
-
 package model;
 
 public class Hero {
@@ -117,48 +116,4 @@ public class Hero {
         // Otherwise, display the mana bonus.
         return "+" + defendMana + " MP";
     }
-
-    // // ===== SELF-TEST (run this file's main method; you do not need to change anything below) =====
-
-    // private static void need(boolean ok, String message) {
-    //     if (!ok) throw new AssertionError(message);
-    // }
-
-    // public static void main(String[] args) {
-    //     System.out.println("=== Testing Hero.java (Member 3) ===");
-
-    //     need(Hero.ALL.length == 3 && Hero.ALL[0] == Hero.WARRIOR && Hero.ALL[1] == Hero.MAGE && Hero.ALL[2] == Hero.ROGUE,
-    //             "ALL should be Warrior, Mage, Rogue (all must exist)");
-    //     System.out.println("[PASS] Three heroes in the ALL list, in menu order");
-
-    //     Hero w = Hero.WARRIOR;
-    //     need(w.name.equals("Warrior") && w.hp == 150 && w.mana == 40 && w.attack == 18 && w.defense == 12 && w.crit == 0
-    //             && w.defendHp == 12 && w.defendMana == 0, "Warrior stats wrong");
-    //     System.out.println("[PASS] Warrior stats are correct");
-
-    //     Hero m = Hero.MAGE;
-    //     need(m.name.equals("Mage") && m.hp == 100 && m.mana == 120 && m.attack == 24 && m.defense == 6 && m.crit == 0
-    //             && m.defendHp == 0 && m.defendMana == 15, "Mage stats wrong");
-    //     need(m.skills.length == 2 && m.skills[0] == Skill.FIREBALL && m.skills[1] == Skill.FROST_NOVA, "Mage skills should be Fireball and Frost Nova");
-    //     need(m.weapon.name.equals("Apprentice Wand") && m.weapon.attack == 12 && m.weapon.crit == 6 && m.weapon.price == 25, "Mage weapon wrong");
-    //     need(m.armor.name.equals("Silk Robes") && m.armor.defense == 3 && m.armor.maxHp == 20 && m.armor.price == 30, "Mage armor wrong");
-    //     need(m.description.equals("Arcane specialist: stronger spells, high mana and improved durability."), "Mage description wrong");
-    //     System.out.println("[PASS] Mage stats, skills and gear are correct");
-
-    //     Hero r = Hero.ROGUE;
-    //     need(r.name.equals("Rogue") && r.hp == 110 && r.mana == 65 && r.attack == 20 && r.defense == 8 && r.crit == 10
-    //             && r.defendHp == 5 && r.defendMana == 5, "Rogue stats wrong");
-    //     need(r.skills.length == 2 && r.skills[0] == Skill.SHADOW_STRIKE && r.skills[1] == Skill.POISON_DART, "Rogue skills should be Shadow Strike and Poison Dart");
-    //     need(r.weapon.name.equals("Dual Dirk") && r.weapon.attack == 9 && r.weapon.crit == 14 && r.weapon.price == 25, "Rogue weapon wrong");
-    //     need(r.armor.name.equals("Shadow Cowl") && r.armor.defense == 3 && r.armor.maxHp == 15 && r.armor.price == 30, "Rogue armor wrong");
-    //     need(r.description.equals("Fast and deadly: +10% critical hit chance."), "Rogue description wrong");
-    //     System.out.println("[PASS] Rogue stats, skills and gear are correct");
-
-    //     need(w.defendBonus().equals("+12 HP"), "Warrior defendBonus should be \"+12 HP\", got \"" + w.defendBonus() + "\"");
-    //     need(m.defendBonus().equals("+15 MP"), "Mage defendBonus should be \"+15 MP\", got \"" + m.defendBonus() + "\"");
-    //     need(r.defendBonus().equals("+5 HP, +5 MP"), "Rogue defendBonus should be \"+5 HP, +5 MP\", got \"" + r.defendBonus() + "\"");
-    //     System.out.println("[PASS] defendBonus text is correct for all three heroes");
-
-    //     System.out.println("[SUCCESS] Hero self-test passed successfully!");
-    // }
 }

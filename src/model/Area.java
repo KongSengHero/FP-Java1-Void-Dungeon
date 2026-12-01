@@ -30,59 +30,61 @@ public class Area {
     public static final int OBJ_REALM = 4;
     public static final int OBJ_BOSS = 5;
 
-    // Where the player appears when entering through a door (index = 0 north, 1 east, 2 south, 3 west).
-    public static final int[] ENTRY_ROW = {1, 5, 9, 5};
-    public static final int[] ENTRY_COL = {8, 15, 8, 1};
+    // Where the player appears when entering through a door (index = 0 north, 1
+    // east, 2 south, 3 west).
+    public static final int[] ENTRY_ROW = { 1, 5, 9, 5 };
+    public static final int[] ENTRY_COL = { 8, 15, 8, 1 };
 
-    // Spots ('E') where enemies and chests may stand. One layout is picked per area.
+    // Spots ('E') where enemies and chests may stand. One layout is picked per
+    // area.
     public static final String[][] FIXED_MAPS = {
-        {
-            "#################",
-            "#.............E.#",
-            "#.E.............#",
-            "#.........E.....#",
-            "#...E...........#",
-            "#...............#",
-            "#....E..........#",
-            "#...........E...#",
-            "#.E.............#",
-            "#.............E.#",
-            "#################"
-        },
-        {
-            "#################",
-            "#.E.............#",
-            "#.............E.#",
-            "#.....E.........#",
-            "#...........E...#",
-            "#...............#",
-            "#..........E....#",
-            "#...E...........#",
-            "#.............E.#",
-            "#.E.............#",
-            "#################"
-        },
-        {
-            "#################",
-            "#.............E.#",
-            "#.E.............#",
-            "#...........E...#",
-            "#....E..........#",
-            "#...............#",
-            "#...E...........#",
-            "#.........E.....#",
-            "#.E.............#",
-            "#.............E.#",
-            "#################"
-        }
+            {
+                    "#################",
+                    "#.............E.#",
+                    "#.E.............#",
+                    "#.........E.....#",
+                    "#...E...........#",
+                    "#...............#",
+                    "#....E..........#",
+                    "#...........E...#",
+                    "#.E.............#",
+                    "#.............E.#",
+                    "#################"
+            },
+            {
+                    "#################",
+                    "#.E.............#",
+                    "#.............E.#",
+                    "#.....E.........#",
+                    "#...........E...#",
+                    "#...............#",
+                    "#..........E....#",
+                    "#...E...........#",
+                    "#.............E.#",
+                    "#.E.............#",
+                    "#################"
+            },
+            {
+                    "#################",
+                    "#.............E.#",
+                    "#.E.............#",
+                    "#...........E...#",
+                    "#....E..........#",
+                    "#...............#",
+                    "#...E...........#",
+                    "#.........E.....#",
+                    "#.E.............#",
+                    "#.............E.#",
+                    "#################"
+            }
     };
 
     public static final int CENTER_ROW = 5;
     public static final int CENTER_COL = 8;
 
-    public int row, col;                    // position in the big map
+    public int row, col; // position in the big map
     public int type = NORMAL;
-    public boolean[] doors = new boolean[4];  // door on the north, east, south, west side
+    public boolean[] doors = new boolean[4]; // door on the north, east, south, west side
     public int[][] tiles = new int[ROWS][COLS];
     public int[][] objects = new int[ROWS][COLS];
 
@@ -101,25 +103,29 @@ public class Area {
         buildTiles();
     }
 
-    // Fills the tiles: walls around the edge, floor inside, and doors where a neighbor area exists.
+    // Fills the tiles: walls around the edge, floor inside, and doors where a
+    // neighbor area exists.
     private void buildTiles() {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
                 boolean border = (r == 0 || r == ROWS - 1 || c == 0 || c == COLS - 1);
-                if (border) {
+                if (border)
                     tiles[r][c] = WALL;
-                } else {
+                else
                     tiles[r][c] = FLOOR;
-                }
             }
         }
         for (int c = 7; c <= 9; c++) {
-            if (doors[0]) tiles[0][c] = DOOR;
-            if (doors[2]) tiles[ROWS - 1][c] = DOOR;
+            if (doors[0])
+                tiles[0][c] = DOOR;
+            if (doors[2])
+                tiles[ROWS - 1][c] = DOOR;
         }
         for (int r = 4; r <= 6; r++) {
-            if (doors[3]) tiles[r][0] = DOOR;
-            if (doors[1]) tiles[r][COLS - 1] = DOOR;
+            if (doors[3])
+                tiles[r][0] = DOOR;
+            if (doors[1])
+                tiles[r][COLS - 1] = DOOR;
         }
     }
 
@@ -129,9 +135,8 @@ public class Area {
         List<int[]> spots = new ArrayList<int[]>();
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                if (layout[r].charAt(c) == 'E') {
-                    spots.add(new int[]{r, c});
-                }
+                if (layout[r].charAt(c) == 'E')
+                    spots.add(new int[] { r, c });
             }
         }
 
@@ -139,15 +144,15 @@ public class Area {
         int count = rnd.nextInt(5);
         for (int i = 0; i < count; i++) {
             int[] spot = spots.get(i);
-            if (rnd.nextBoolean()) {
+            if (rnd.nextBoolean())
                 objects[spot[0]][spot[1]] = ENEMY;
-            } else {
+            else
                 objects[spot[0]][spot[1]] = CHEST;
-            }
         }
     }
 
-    // Fills a 3 x 3 block in the middle of the area with one object (shop, Lost Realm or boss).
+    // Fills a 3 x 3 block in the middle of the area with one object (shop, Lost
+    // Realm or boss).
     public void placeCenterObject(int objectType) {
         for (int r = CENTER_ROW - 1; r <= CENTER_ROW + 1; r++) {
             for (int c = CENTER_COL - 1; c <= CENTER_COL + 1; c++) {
@@ -156,21 +161,19 @@ public class Area {
         }
     }
 
-    // Creates the real enemies, chest contents, boss and shop stock. distance = steps from the start area.
+    // Creates the real enemies, chest contents, boss and shop stock. distance =
+    // steps from the start area.
     public void populate(int distance, Random rnd) {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                if (objects[r][c] == ENEMY) {
+                if (objects[r][c] == ENEMY)
                     enemies[r][c] = Enemy.create(distance, rnd);
-                }
-                if (objects[r][c] == CHEST) {
+                if (objects[r][c] == CHEST)
                     chests[r][c] = Loot.rollChest(distance, rnd);
-                }
             }
         }
-        if (type == BOSS) {
+        if (type == BOSS)
             boss = new Boss();
-        }
         if (type == SHOP) {
             shopStock.add(Potion.healing());
             shopStock.add(Potion.mana());
@@ -186,9 +189,8 @@ public class Area {
         int count = 0;
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                if (objects[r][c] == ENEMY || objects[r][c] == CHEST) {
+                if (objects[r][c] == ENEMY || objects[r][c] == CHEST)
                     count++;
-                }
             }
         }
         return count;

@@ -11,23 +11,23 @@ public class Game {
     public Area[][] areas = new Area[WorldMap.SIZE][WorldMap.SIZE];
     public Player player;
 
-    public int areaRow, areaCol;      // which area the player is in
-    public int playerRow, playerCol;  // where the player stands inside that area
+    public int areaRow, areaCol; // which area the player is in
+    public int playerRow, playerCol; // where the player stands inside that area
 
     public boolean inShop = false;
     public boolean gameOver = false;
     public boolean won = false;
-    public String lastMessage = "";   // one-time message the screen shows after an action
+    public String lastMessage = ""; // one-time message the screen shows after an action
 
-    public Enemy fighting = null;     // the enemy in the current fight, or null
-    private int fightRow, fightCol;   // where that enemy stands
+    public Enemy fighting = null; // the enemy in the current fight, or null
+    private int fightRow, fightCol; // where that enemy stands
     public int kills = 0;
     public boolean[][] visited = new boolean[WorldMap.SIZE][WorldMap.SIZE];
 
     // Results of the last combat round, read by the combat screen.
     public int dealt, taken, healed, manaGained, reward, xpGain;
     public boolean crit, blocked;
-    public String used = "";          // name of the skill used, or "" for a normal attack
+    public String used = ""; // name of the skill used, or "" for a normal attack
     private int hpBefore, manaBefore;
 
     // Builds a new dungeon for the chosen hero.
@@ -41,30 +41,30 @@ public class Game {
         placePlayerAtStart();
     }
 
-    // Creates an Area for every cell of the map. Marks the start and boss areas and returns all the others.
+    // Creates an Area for every cell of the map. Marks the start and boss areas and
+    // returns all the others.
     private List<Area> createAreas() {
         List<Area> others = new ArrayList<Area>();
         for (int r = 0; r < WorldMap.SIZE; r++) {
             for (int c = 0; c < WorldMap.SIZE; c++) {
-                if (!world.isArea(r, c)) {
+                if (!world.isArea(r, c))
                     continue;
-                }
                 Area area = new Area(world, r, c);
                 areas[r][c] = area;
-                if (r == world.startRow && c == world.startCol) {
+                if (r == world.startRow && c == world.startCol)
                     area.type = Area.START;
-                } else if (r == world.bossRow && c == world.bossCol) {
+                else if (r == world.bossRow && c == world.bossCol) {
                     area.type = Area.BOSS;
                     area.placeCenterObject(Area.OBJ_BOSS);
-                } else {
+                } else
                     others.add(area);
-                }
             }
         }
         return others;
     }
 
-    // Randomly turns two of the other areas into the shop (Sacred Exchange) and the Lost Realm.
+    // Randomly turns two of the other areas into the shop (Sacred Exchange) and the
+    // Lost Realm.
     // The areas left over stay normal and are removed from the list.
     private void placeSpecialAreas(List<Area> others, Random rnd) {
         Collections.shuffle(others, rnd);
@@ -83,20 +83,17 @@ public class Game {
         boolean anyEmpty = false;
         for (Area area : normalAreas) {
             area.placeRandomObjects(rnd);
-            if (area.countObjects() == 0) {
+            if (area.countObjects() == 0)
                 anyEmpty = true;
-            }
         }
         // Always keep at least one empty normal area so the player has somewhere safe.
-        if (!anyEmpty) {
+        if (!anyEmpty)
             normalAreas.get(0).objects = new int[Area.ROWS][Area.COLS];
-        }
 
         for (int r = 0; r < WorldMap.SIZE; r++) {
             for (int c = 0; c < WorldMap.SIZE; c++) {
-                if (areas[r][c] != null) {
+                if (areas[r][c] != null)
                     areas[r][c].populate(world.dist[r][c], rnd);
-                }
             }
         }
     }
@@ -120,19 +117,18 @@ public class Game {
         return areas[areaRow][areaCol];
     }
 
-    // Tries to walk one step. d = 0 north, 1 east, 2 south, 3 west. Walking into an object uses it.
+    // Tries to walk one step. d = 0 north, 1 east, 2 south, 3 west. Walking into an
+    // object uses it.
     public void move(int d) {
-        if (gameOver || won || fighting != null) {
+        if (gameOver || won || fighting != null)
             return;
-        }
         Area area = currentArea();
         int newRow = playerRow + WorldMap.DR[d];
         int newCol = playerCol + WorldMap.DC[d];
 
         boolean outside = newRow < 0 || newRow >= Area.ROWS || newCol < 0 || newCol >= Area.COLS;
-        if (outside || area.tiles[newRow][newCol] == Area.WALL) {
+        if (outside || area.tiles[newRow][newCol] == Area.WALL)
             return;
-        }
         if (area.objects[newRow][newCol] != Area.NONE) {
             interact(area, newRow, newCol);
             return;
@@ -150,18 +146,19 @@ public class Game {
         playerCol = newCol;
     }
 
-    // The player walked into the object at (r, c): start a fight, open a chest, enter the shop or the Lost Realm.
+    // The player walked into the object at (r, c): start a fight, open a chest,
+    // enter the shop or the Lost Realm.
     private void interact(Area area, int r, int c) {
         int object = area.objects[r][c];
-        if (object == Area.ENEMY) {
+        if (object == Area.ENEMY)
             startFight(area.enemies[r][c], r, c);
-        } else if (object == Area.OBJ_BOSS) {
+        else if (object == Area.OBJ_BOSS)
             startFight(area.boss, r, c);
-        } else if (object == Area.CHEST) {
+        else if (object == Area.CHEST)
             openChest(area, r, c);
-        } else if (object == Area.OBJ_SHOP) {
+        else if (object == Area.OBJ_SHOP)
             inShop = true;
-        } else if (object == Area.OBJ_REALM && !area.realmUsed) {
+        else if (object == Area.OBJ_REALM && !area.realmUsed) {
             area.realmUsed = true;
             player.enterLostRealm();
             lastMessage = "The Lost Realm grants +30 max HP and +10 max MP, and restores you fully.";
@@ -180,18 +177,20 @@ public class Game {
         player.gold += treasure.gold;
         if (treasure.item != null) {
             player.inventory.add(treasure.item);
-            lastMessage = "Found " + treasure.item.name + " (" + treasure.item.stats() + "). Added to inventory; equip or use it with i.";
-        } else {
+            lastMessage = "Found " + treasure.item.name + " (" + treasure.item.stats()
+                    + "). Added to inventory; equip or use it with i.";
+        } else
             lastMessage = "The chest contained gold only.";
-        }
         area.objects[r][c] = Area.NONE;
         area.chests[r][c] = null;
     }
 
-    // The player's four fight actions. Each one plays a full round: the player acts, then the enemy answers.
+    // The player's four fight actions. Each one plays a full round: the player
+    // acts, then the enemy answers.
 
     public void combatAttack() {
-        if (fighting == null) return;
+        if (fighting == null)
+            return;
         startRound();
         dealt = fighting.takeDamage(player.attackDamage());
         crit = player.crit;
@@ -199,9 +198,11 @@ public class Game {
     }
 
     public void combatSkill(int skillNumber) {
-        if (fighting == null) return;
+        if (fighting == null)
+            return;
         Skill skill = player.hero.skills[skillNumber];
-        if (!player.spendMana(skill.mana)) return;
+        if (!player.spendMana(skill.mana))
+            return;
         startRound();
         dealt = fighting.takeDamage(skill.damage(player));
         crit = player.crit;
@@ -210,7 +211,8 @@ public class Game {
     }
 
     public void combatDefend() {
-        if (fighting == null) return;
+        if (fighting == null)
+            return;
         startRound();
         player.guarding = true;
         player.heal(player.hero.defendHp);
@@ -219,14 +221,17 @@ public class Game {
     }
 
     public void combatPotion(int inventoryIndex) {
-        if (fighting == null) return;
-        if (!player.canUsePotion(inventoryIndex)) return;
+        if (fighting == null)
+            return;
+        if (!player.canUsePotion(inventoryIndex))
+            return;
         startRound();
         player.usePotion(inventoryIndex);
         endRound();
     }
 
-    // Clears the results of the last round and remembers HP and mana so we can show what changed.
+    // Clears the results of the last round and remembers HP and mana so we can show
+    // what changed.
     private void startRound() {
         dealt = taken = healed = manaGained = reward = xpGain = 0;
         crit = blocked = false;
@@ -236,7 +241,8 @@ public class Game {
         manaBefore = player.mana;
     }
 
-    // Finishes the round: the enemy dies (player wins) or answers with its own turn.
+    // Finishes the round: the enemy dies (player wins) or answers with its own
+    // turn.
     private void endRound() {
         healed = player.hp - hpBefore;
         manaGained = Math.max(0, player.mana - manaBefore);
@@ -254,7 +260,8 @@ public class Game {
         }
     }
 
-    // The enemy died: give gold and XP and remove it. Killing the boss wins the game.
+    // The enemy died: give gold and XP and remove it. Killing the boss wins the
+    // game.
     private void win(Enemy enemy) {
         Area area = currentArea();
         fighting = null;
@@ -276,29 +283,31 @@ public class Game {
         }
     }
 
-    // Buys the shop item at this position if the player has enough gold. Gear is sold only once; potions are not.
+    // Buys the shop item at this position if the player has enough gold. Gear is
+    // sold only once; potions are not.
     public void buy(int index) {
         Area area = currentArea();
-        if (index < 0 || index >= area.shopStock.size()) {
+        if (index < 0 || index >= area.shopStock.size())
             return;
-        }
         Item item = area.shopStock.get(index);
-        if (player.gold < item.price) {
+        if (player.gold < item.price)
             return;
-        }
         player.gold -= item.price;
         player.inventory.add(item);
-        if (!(item instanceof Potion)) {
+        if (!(item instanceof Potion))
             area.shopStock.remove(index);
-        }
     }
 
     // The letter shown for this area on the small map.
     public static char symbol(Area area) {
-        if (area.type == Area.START) return 'S';
-        if (area.type == Area.BOSS) return 'B';
-        if (area.type == Area.SHOP) return 'H';
-        if (area.type == Area.REALM) return 'L';
+        if (area.type == Area.START)
+            return 'S';
+        if (area.type == Area.BOSS)
+            return 'B';
+        if (area.type == Area.SHOP)
+            return 'H';
+        if (area.type == Area.REALM)
+            return 'L';
         return (char) ('0' + area.countObjects());
     }
 }
