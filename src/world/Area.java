@@ -1,202 +1,61 @@
 package world;
 
-import fighting.Boss;
-import fighting.Enemy;
-import looting.Loot;
-import looting.Treasure;
 import materials.Item;
-import materials.Potion;
-import player.Hero;
 
-import java.util.ArrayList;
-import java.util.Collections;
+import java.util.Arrays;
 import java.util.List;
-import java.util.Random;
 
-// One area of the dungeon: its doors, its 11 x 17 tile map, and what is inside.
+// One area of the dungeon: its room, read from a drawing in Worlds.
 public class Area {
-    public static final int ROWS = 11;
-    public static final int COLS = 17;
+    // The tiles a room is drawn with (2 characters each, exactly as on screen),
+    // and the one letter the game uses for each of them.
+    private static final String[] DRAWN = { "▒▒", "· ", "░░", "E ", "C ", "DD", "SS", "RR", "@ ", "  " };
+    private static final String LETTERS = "#.+ECDSR@ ";
 
-    // Tile values.
-    public static final int FLOOR = 0;
-    public static final int WALL = 1;
-    public static final int DOOR = 2;
-
-    // Area types.
-    public static final int START = 0;
-    public static final int NORMAL = 1;
-    public static final int SHOP = 2;
-    public static final int REALM = 3;
-    public static final int BOSS = 4;
-
-    // Objects standing on the floor.
-    public static final int NONE = 0;
-    public static final int ENEMY = 1;
-    public static final int CHEST = 2;
-    public static final int OBJ_SHOP = 3;
-    public static final int OBJ_REALM = 4;
-    public static final int OBJ_BOSS = 5;
-
-    // Where the player appears when entering through a door (index = 0 north, 1
-    // east, 2 south, 3 west).
-    public static final int[] ENTRY_ROW = { 1, 5, 9, 5 };
-    public static final int[] ENTRY_COL = { 8, 15, 8, 1 };
-
-    // The room pictures: '#' wall, '.' floor, 'E' a floor spot where an enemy or
-    // chest may stand. One layout is picked per area. Doors are cut into the walls
-    // later, and the 3 x 3 center and the door entry spots must stay free.
-    public static final String[][] FIXED_MAPS = {
-            {
-                    "#################",
-                    "#.............E.#",
-                    "#.E.............#",
-                    "#.........E.....#",
-                    "#...E...........#",
-                    "#...............#",
-                    "#....E..........#",
-                    "#...........E...#",
-                    "#.E.............#",
-                    "#.............E.#",
-                    "#################"
-            },
-            {
-                    "#################",
-                    "#.E.............#",
-                    "#.............E.#",
-                    "#.....E.........#",
-                    "#...........E...#",
-                    "#...............#",
-                    "#..........E....#",
-                    "#...E...........#",
-                    "#.............E.#",
-                    "#.E.............#",
-                    "#################"
-            },
-            {
-                    "#################",
-                    "#.............E.#",
-                    "#.E.............#",
-                    "#...........E...#",
-                    "#....E..........#",
-                    "#...............#",
-                    "#...E...........#",
-                    "#.........E.....#",
-                    "#.E.............#",
-                    "#.............E.#",
-                    "#################"
-            }
-    };
-
-    public static final int CENTER_ROW = 5;
-    public static final int CENTER_COL = 8;
-
-    public int row, col; // position in the big map
-    public int type = NORMAL;
-    public boolean[] doors = new boolean[4]; // door on the north, east, south, west side
-    public int[][] tiles = new int[ROWS][COLS];
-    public int[][] objects = new int[ROWS][COLS];
-
-    public Enemy[][] enemies = new Enemy[ROWS][COLS];
-    public Treasure[][] chests = new Treasure[ROWS][COLS];
-    public Enemy boss;
+    // The room, one letter per tile: '#' wall, '.' floor, '+' door, 'E' enemy, 'C' chest,
+    // 'D' dragon, 'S' shop, 'R' Lost Realm, ' ' nothing (outside a room's shape). A beaten enemy or opened chest becomes '.'.
+    public final char[][] grid;
+    public int spawnRow = -1, spawnCol = -1; // the '@': where the player appears in this room
     public boolean realmUsed = false;
-    public List<Item> shopStock = new ArrayList<Item>();
+    public List<Item> shopStock; // what the shop sells (shop rooms only)
 
-    private final String[] layout; // the FIXED_MAPS picture this area is built from
-
-    public Area(WorldMap world, int row, int col, Random rnd) {
-        this.row = row;
-        this.col = col;
-        layout = FIXED_MAPS[rnd.nextInt(FIXED_MAPS.length)];
-        for (int d = 0; d < 4; d++) {
-            doors[d] = world.isArea(row + WorldMap.DR[d], col + WorldMap.DC[d]);
-        }
-        buildTiles();
-    }
-
-    // Reads the walls and floor straight from the layout ('#' is wall), then cuts
-    // doors where a neighbor area exists.
-    private void buildTiles() {
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLS; c++) {
-                tiles[r][c] = layout[r].charAt(c) == '#' ? WALL : FLOOR;
-            }
-        }
-        for (int c = 7; c <= 9; c++) {
-            if (doors[0])
-                tiles[0][c] = DOOR;
-            if (doors[2])
-                tiles[ROWS - 1][c] = DOOR;
-        }
-        for (int r = 4; r <= 6; r++) {
-            if (doors[3])
-                tiles[r][0] = DOOR;
-            if (doors[1])
-                tiles[r][COLS - 1] = DOOR;
-        }
-    }
-
-    // Puts 0 to 4 enemies or chests on random 'E' spots of this area's layout.
-    public void placeRandomObjects(Random rnd) {
-        List<int[]> spots = new ArrayList<int[]>();
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLS; c++) {
-                if (layout[r].charAt(c) == 'E')
-                    spots.add(new int[] { r, c });
-            }
-        }
-
-        Collections.shuffle(spots, rnd);
-        int count = rnd.nextInt(5);
-        for (int i = 0; i < count; i++) {
-            int[] spot = spots.get(i);
-            if (rnd.nextBoolean())
-                objects[spot[0]][spot[1]] = ENEMY;
-            else
-                objects[spot[0]][spot[1]] = CHEST;
-        }
-    }
-
-    // Fills a 3 x 3 block in the middle of the area with one object (shop, Lost
-    // Realm or boss).
-    public void placeCenterObject(int objectType) {
-        for (int r = CENTER_ROW - 1; r <= CENTER_ROW + 1; r++) {
-            for (int c = CENTER_COL - 1; c <= CENTER_COL + 1; c++) {
-                objects[r][c] = objectType;
+    // Reads the drawing 2 characters at a time and turns each tile into its letter.
+    // doors[d] is true when an area lies on side d (0 north, 1 east, 2 south, 3 west);
+    // a door on any other side becomes wall.
+    public Area(String[] picture, boolean[] doors) {
+        grid = new char[picture.length][];
+        for (int r = 0; r < picture.length; r++) {
+            grid[r] = new char[picture[r].length() / 2];
+            for (int c = 0; c < grid[r].length; c++) {
+                String tile = picture[r].substring(2 * c, 2 * c + 2);
+                grid[r][c] = LETTERS.charAt(Arrays.asList(DRAWN).indexOf(tile));
+                int side = r == 0 ? 0 : c == grid[r].length - 1 ? 1 : r == picture.length - 1 ? 2 : 3;
+                if (grid[r][c] == '+' && !doors[side])
+                    grid[r][c] = '#';
+                if (grid[r][c] == '@') {
+                    spawnRow = r;
+                    spawnCol = c;
+                    grid[r][c] = '.';
+                }
             }
         }
     }
 
-    // Creates the real enemies, chest contents, boss and shop stock. distance =
-    // steps from the start area.
-    public void populate(Hero hero, int distance, Random rnd) {
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLS; c++) {
-                if (objects[r][c] == ENEMY)
-                    enemies[r][c] = Enemy.create(distance, rnd);
-                if (objects[r][c] == CHEST)
-                    chests[r][c] = Loot.rollChest(hero, distance, rnd);
-            }
+    // True if this letter is still somewhere in the room.
+    public boolean has(char letter) {
+        for (char[] line : grid) {
+            if (new String(line).indexOf(letter) >= 0)
+                return true;
         }
-        if (type == BOSS)
-            boss = new Boss();
-        if (type == SHOP) {
-            shopStock.add(Potion.healing());
-            shopStock.add(Potion.mana());
-            shopStock.add(Potion.mixed());
-            shopStock.add(Potion.great());
-            shopStock.add(Loot.shopWeapon(hero, distance, rnd));
-            shopStock.add(Loot.shopArmor(hero, distance, rnd));
-        }
+        return false;
     }
 
-    // Number of enemies and chests still in this area.
+    // Number of enemies and chests still in this room.
     public int countObjects() {
         int count = 0;
-        for (int r = 0; r < ROWS; r++) {
-            for (int c = 0; c < COLS; c++) {
-                if (objects[r][c] == ENEMY || objects[r][c] == CHEST)
+        for (char[] line : grid) {
+            for (char ch : line) {
+                if (ch == 'E' || ch == 'C')
                     count++;
             }
         }

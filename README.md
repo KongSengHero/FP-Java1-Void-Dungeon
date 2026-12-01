@@ -1,6 +1,6 @@
 # Void-Dungeon
 
-Void-Dungeon is a small dungeon crawler that runs in the terminal. You pick a hero, walk through 13 connected areas, fight monsters, spend your gold at the Sacred Exchange, and try to beat the Void Dragon waiting at the far end. It is written in plain Java, with no libraries.
+Void-Dungeon is a small dungeon crawler that runs in the terminal. You pick a hero, walk through 12 connected rooms, fight monsters, spend your gold at the Sacred Exchange, and try to beat the Void Dragon waiting at the far end. It is written in plain Java, with no libraries.
 
 You need JDK 17 or newer.
 
@@ -18,7 +18,7 @@ A few options can go after the command, for example `./run.sh --plain`:
 
 Keys work instantly, so you never need to press Enter. If the console cannot do that (some IDE consoles, or Windows without PowerShell), the game notices and asks for Enter after each input. In that mode you can type several keys at once, like `wwdd`.
 
-While walking, use `w a s d` or the arrow keys. Press `i` for the inventory, `?` for help and `q` to quit. Walking into something uses it: `E` is an enemy, `C` is a chest, `HH` is the Sacred Exchange shop, `LR` is the Lost Realm and `BB` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows all 13 areas.
+While walking, use `w a s d` or the arrow keys. Press `i` for the inventory, `?` for help and `q` to quit. Walking into something uses it: `E` is an enemy, `C` is a chest, `SS` is the Sacred Exchange shop, `RR` is the Lost Realm and `DD` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows every area with the same letters (`S` is the start, a number is how many enemies and chests are left).
 
 In a fight, press `1` to attack, `2` or `3` for your two skills, `4` to defend, and `i` or `5` to pick a potion. You cannot change gear in the middle of a fight, and you cannot run away.
 
@@ -34,11 +34,17 @@ In the inventory, pick a numbered item to equip a weapon or armor, or to drink a
 
 **Potions.** There are four kinds. The Healing Potion gives 110 HP, the Mana Potion gives 60 MP, the Mixed Potion gives 75 HP and 30 MP, and the Great Potion gives 140 HP and 55 MP. Chests mostly drop the Mixed and single-stat ones, and Great Potions are rare. The Sacred Exchange sells all four.
 
-**Loot.** A chest holds a potion 28 percent of the time, a weapon 8 percent, armor 8 percent, and only gold the other 56 percent. Gear from chests stops at tier 3, and the Sacred Exchange is the only place to get tier 4. Every shop has a 10 percent chance per gear slot to sell Void gear and a 20 percent chance to sell Obsidian or better, however close it is to the start. Otherwise the tier grows with distance. Chest and shop gear is named for your hero: the Warrior finds claymores, the Mage wands and robes, and the Rogue daggers and cloaks. Normal enemies give gold and XP but never drop equipment.
+**Loot.** A chest holds a potion 28 percent of the time, a weapon 8 percent, armor 8 percent, and only gold the other 56 percent. Gear comes in three tiers after your starting gear: Iron, Obsidian and Void, and each one beats the one before. Chests give Iron near the start and Obsidian from 4 steps away; Void gear is only sold at the Sacred Exchange. Every shop has a 10 percent chance per gear slot to sell Void gear and a 20 percent chance to sell Obsidian, however close it is to the start. Otherwise the shop sells Iron, Obsidian from 5 steps away and Void from 7. Chest and shop gear is named for your hero: the Warrior finds claymores, the Mage wands and robes, and the Rogue daggers and cloaks. Normal enemies give gold and XP but never drop equipment.
 
 **Progress.** Each level needs 1.5 times the XP of the one before. Leveling up gives +25 HP, +15 MP, +4 attack, +2 defense and a full refill. The Lost Realm can be used once and gives +30 max HP, +10 max MP and a full refill.
 
 **Enemies.** They get tougher the further you are from the start. The Skeleton guards when hurt, the Cyclops heals itself, the Blaze hits wildly, and the Void Guardian lands crits often and also guards when hurt. The Void Dragon warns you before its Flame Breath, which comes every third turn, or every second turn once it drops below half HP.
+
+## Drawing your own maps
+
+The big maps are in `src/world/Worlds.java` (`MAPS`); every game picks one at random. Each area on it gets a random room from the list for its letter: `START`, `NORMAL`, `SHOP` (H), `REALM` (R) or `BOSS` (D). Rooms are drawn with the same tiles you see on screen (`▒▒` wall, `· ` floor, `░░` door, `E` enemy, `C` chest, `DD`, `SS`, `RR`, `@` where you appear when entering the room, and two spaces for empty space around a room that is not a rectangle), with doors on all four sides; doors that lead nowhere become wall.
+
+To make a new room, open `tools/map-maker.html` in a browser. It builds a room from noise (maze or cave style, rectangle or random shape, any size, a random number of enemies and chests in the range you pick), and **Copy Java** gives you the text to paste into the right list. The drawings are not checked by the game, so a wrong tile or a missing `@` crashes it: play every new room once.
 
 ## Where things live
 
@@ -46,9 +52,9 @@ In the inventory, pick a numbered item to equip a weapon or armor, or to drink a
 src/
   Main.java            starts the game and reads the options
   world/               the dungeon itself
-    Game.java            builds the dungeon, handles walking, chests, the shop, the Lost Realm and each combat round
-    WorldMap.java        the layout of the 13 areas and how far each one is from the start
-    Area.java            a single area: walls, doors, fixed room layouts and what stands where
+    Game.java            builds the dungeon from Worlds, measures distances, handles walking, chests, the shop and the Lost Realm, and starts and ends fights
+    Worlds.java          the fixed big map and the drawn room lists for each kind of area
+    Area.java            one room, read from its drawing
   player/              the hero you control
     Player.java          inventory, equipped gear, mana, XP and levels
     Hero.java            the three classes with their stats and starting gear
@@ -57,6 +63,7 @@ src/
     Fighter.java         shared base of the player and enemies: damage, defense and healing
     Enemy.java           the four enemy kinds and how each one acts
     Boss.java            the Void Dragon and its Flame Breath
+    Fight.java           one fight: the player's four actions and the enemy's answer each round
     Dice.java            small helpers for chance and random variation
   materials/           the things you carry
     Item.java            base class for the three below
@@ -78,9 +85,13 @@ src/
     HelpScreen.java      the how-to-play screen
 ```
 
-The one rule is that `ui` can use the game packages but the game packages never use `ui`. That is why the balance test can play whole games without drawing anything. When you add a feature, change the rules in the right package first, then show it in one screen under `ui`.
+The one rule is that `ui` can use the game packages but the game packages never use `ui`. That keeps every game rule readable without any drawing code mixed in. When you add a feature, change the rules in the right package first, then show it in one screen under `ui`.
 
 When you add a new class, put it in the folder that matches what it is. If none of them fit, that is usually a sign you need a new folder rather than a bigger one.
+
+## Tools
+
+`tools/map-maker.html` makes new rooms from noise. Open it in any browser; it needs no install.
 
 ## Troubleshooting
 

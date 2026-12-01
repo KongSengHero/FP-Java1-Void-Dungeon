@@ -1,5 +1,6 @@
 package ui;
 
+import player.Hero;
 import player.Skill;
 import world.Game;
 
@@ -18,18 +19,16 @@ public class HelpScreen {
         println("Inventory: i");
         println();
         println(paint(YELLOW, "TIP:") + " Defending doubles your DEF against the next hit and gives your class bonus: ");
-        println(paint(RED, "  Warrior:" + "+12 HP"));
-        println(paint(CYAN, "  Mage:" + "+15 MP"));
-        println(paint(YELLOW, "  Rogue:" + "+5 HP, +5 MP"));
+        for (Hero h : Hero.ALL) println(paint(heroColor(h), "  " + h.name + ": " + h.defendBonus()));
         println();
-        println(paint(RED, "E") + " Enemy");
-        println(paint(RED, "BB") + " Void Dragon");
-        println(paint(YELLOW, "C") + " Chest");
-        println(paint(YELLOW, "HH") + " Sacred Exchange");
-        println(paint(CYAN, "LR") + " Lost Realm");
+        println(paint(RED, "E") + "  Enemy");
+        println(paint(YELLOW, "C") + "  Chest");
+        println(paint(RED, "DD") + " Void Dragon       (D on the small map)");
+        println(paint(YELLOW, "SS") + " Sacred Exchange   (S on the small map)");
+        println(paint(CYAN, "RR") + " Lost Realm        (R on the small map)");
         println();
         println("Your skills:");
-        for (Skill s : game.player.hero.skills) println("    " + s.name + " (" + s.mana + " MP): " + dim(s.info()));
+        for (Skill s : game.player.hero.skills) println("    " + s.info());
         println();
         pause("press any key to go back");
     }

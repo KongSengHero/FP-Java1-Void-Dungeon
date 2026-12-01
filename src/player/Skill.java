@@ -1,4 +1,3 @@
-
 package player;
 
 import fighting.Dice;
@@ -36,10 +35,9 @@ public class Skill {
         return Dice.vary(power, swing);
     }
 
-    // One line that explains the skill on the hero selection screen.
+    // One line that explains the skill, shown on the hero selection and help screens.
+    // Example: "Fireball (18 MP): (1.75x ATK + 18 bonus damage) x (0.80 to 1.20)"
     public String info() {
-
-        // Example: "(1.75x ATK + 18 bonus damage) x (0.80 to 1.20)"
         String text = multiplier + "x ATK";
         if (bonus > 0) {
             text = text + " + " + bonus + " bonus damage";
@@ -49,6 +47,6 @@ public class Skill {
         }
 
         // The final swing multiplies the whole total by a random number in this range.
-        return "(" + text + ") x (" + String.format(java.util.Locale.ROOT, "%.2f to %.2f", 1 - swing, 1 + swing) + ")";
+        return name + " (" + mana + " MP): (" + text + ") x (" + String.format(java.util.Locale.ROOT, "%.2f to %.2f", 1 - swing, 1 + swing) + ")";
     }
 }

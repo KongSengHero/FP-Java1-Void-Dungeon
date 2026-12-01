@@ -5,6 +5,8 @@ import player.Skill;
 // The Void Dragon. It warns one turn before Flame Breath, and gets stronger below half HP.
 public class Boss extends Enemy {
     private int turnsSinceBreath = 0;
+    public boolean enraged;   // true once below half HP: hits harder and breathes more often
+    public boolean heavyNext; // true = Flame Breath comes next turn (the screen shows a warning)
 
     public Boss() {
         super("Void Dragon", 440, 35, 20, 400, 300);

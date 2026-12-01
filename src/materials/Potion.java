@@ -2,29 +2,40 @@ package materials;
 
 public class Potion extends Item {
     public int healHp;
-    public int mana; // mana restored
+    public int mana; 
+    public int atkBoost; 
+    public int defBoost; 
 
-    public Potion(String name, int healHp, int mana, int price) {
+    public Potion(String name, int healHp, int mana, int atkBoost, int defBoost, int price) {
         super(name, price);
         this.healHp = healHp;
         this.mana = mana;
+        this.atkBoost = atkBoost; 
+        this.defBoost = defBoost; 
     }
 
-    // The four potions of the game.
+    public static Potion damage() { 
+        return new Potion("Damage Potion", 0, 0, 15, 0, 80); 
+    }
+
+    public static Potion defense() { 
+        return new Potion("Defense Potion", 0, 0, 0, 15, 80); 
+    }
+
     public static Potion healing() {
-        return new Potion("Healing Potion", 110, 0, 75);
+        return new Potion("Healing Potion", 110, 0, 0, 0, 75);
     }
 
     public static Potion mana() {
-        return new Potion("Mana Potion", 0, 60, 70);
+        return new Potion("Mana Potion", 0, 60, 0, 0, 70);
     }
 
     public static Potion mixed() {
-        return new Potion("Mixed Potion", 75, 30, 60);
+        return new Potion("Mixed Potion", 75, 30, 0, 0, 60);
     }
 
     public static Potion great() {
-        return new Potion("Great Potion", 140, 55, 135);
+        return new Potion("Great Potion", 140, 55, 0, 0, 135);
     }
 
     public String stats() {

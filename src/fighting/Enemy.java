@@ -12,10 +12,12 @@ public class Enemy extends Fighter {
     public int kind;
     public int xp, goldReward;
     public String move = ""; // what it did this turn: "hit", "guard", "heal" or "breath"
-    public boolean enraged; // only the boss uses this
-    public boolean heavyNext; // true = a heavy attack comes next turn (only the boss uses this)
 
-    // A fully custom enemy (used by the tests).
+    // Name and damage swing of each kind, in the order of the numbers above.
+    private static final String[] NAMES = { "Skeleton", "Cyclops", "Blaze", "Void Guardian" };
+    private static final double[] SWING = { 0.15, 0.20, 0.25, 0.15 };
+
+    // A fully custom enemy (used by the Boss).
     public Enemy(String name, int hp, int attack, int defense, int xp, int goldReward) {
         super(name, hp, attack, defense);
         this.xp = xp;
@@ -26,29 +28,11 @@ public class Enemy extends Fighter {
     // An enemy of the given kind; the farther the area from the start (distance),
     // the stronger it is.
     public Enemy(int kind, int distance, Random rnd) {
-        this(nameOf(kind), 40 + 20 * distance + rnd.nextInt(6), 10 + 4 * distance, 3 + 2 * distance, 20 + 15 * distance,
-                5 + 13 * distance + rnd.nextInt(5));
+        this(NAMES[kind], 40 + 20 * distance + rnd.nextInt(6), 10 + 4 * distance, 3 + 2 * distance, 20 + 15 * distance, 5 + 13 * distance + rnd.nextInt(5));
         this.kind = kind;
-        if (kind == SKELETON)
-            swing = 0.15;
-        else if (kind == CYCLOPS)
-            swing = 0.20;
-        else if (kind == BLAZE)
-            swing = 0.25;
-        else {
-            swing = 0.15;
+        swing = SWING[kind];
+        if (kind == VOID_GUARDIAN)
             baseCrit = 25;
-        }
-    }
-
-    private static String nameOf(int kind) {
-        if (kind == SKELETON)
-            return "Skeleton";
-        if (kind == CYCLOPS)
-            return "Cyclops";
-        if (kind == BLAZE)
-            return "Blaze";
-        return "Void Guardian";
     }
 
     // Picks a kind for an area: easy enemies near the start, harder ones farther
