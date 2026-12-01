@@ -6,12 +6,12 @@ This started as a four person exercise: the structure of every class was given, 
 
 | Member | Classes written | Screens owned |
 | :--- | :--- | :--- |
-| Seng | WorldMap, Area, Game | Main, Term, MenuScreen, GameScreen, HelpScreen |
+| Seng | Worlds, Area, Game, Fight | Main, MenuScreen, GameScreen, HelpScreen |
 | Zana | Dice, Fighter, Player | FightingScreen |
-| Sak | Skill, Hero, Enemy, Boss | the hero selection part of Menu, plus the README and the test list |
+| Sak | Skill, Hero, Enemy, Boss | the hero selection part of MenuScreen, plus the README |
 | Nett | Item, Weapon, Armor, Potion, Gear, Loot | InventoryScreen, PotionScreen, ShopScreen |
 
-Treasure is a tiny data class and does not belong to anyone in particular. The screens were handed to us finished, but each person still owns theirs, which means reading it, running it, and being able to say how it uses their classes.
+Treasure is a tiny data class and does not belong to anyone in particular. Term.java (colors, drawing the screen, reading typed keys) is ours. InstantKeys.java was made with AI so keys react without pressing Enter; it is optional (delete it and the game asks for Enter), and nobody presents it. The screens were handed to us finished, but each person still owns theirs, which means reading it, running it, and being able to say how it uses their classes.
 
 ## How the code is organized
 
@@ -20,12 +20,12 @@ The source used to be one big folder of model classes. It is now split by what t
 ```
 src/
   Main.java
-  world/       Game, WorldMap, Area            (Seng)
+  world/       Game, Worlds, Area              (Seng)
   player/      Player, Hero, Skill             (Zana and Sak)
-  fighting/    Fighter, Enemy, Boss, Dice      (Zana and Sak)
+  fighting/    Fighter, Enemy, Boss, Dice, Fight (Zana, Sak, Seng)
   materials/   Item, Weapon, Armor, Potion, Gear (Nett)
   looting/     Loot, Treasure                  (Nett)
-  ui/          Term, MenuScreen, GameScreen, HelpScreen, FightingScreen,
+  ui/          Term, InstantKeys (AI, optional), MenuScreen, GameScreen, HelpScreen, FightingScreen,
                InventoryScreen, PotionScreen, ShopScreen
 ```
 
@@ -40,13 +40,13 @@ To play, double-click `run.bat` on Windows or run `./run.sh` on Mac and Linux. I
 To compile and run by hand:
 
 ```powershell
-javac -d out -sourcepath src src/Main.java
+javac -encoding UTF-8 -d out -sourcepath src src/Main.java src/ui/InstantKeys.java
 java -cp out Main
 ```
 
 ## What to be ready to explain in the demo
 
-Seng should be able to describe how Game builds the dungeon and what happens when the player walks into a wall, a door, a chest or an enemy. Seng should also explain how WorldMap finds the boss area with a breadth first search, and what GameScreen puts on the screen.
+Seng should be able to describe how Game builds the dungeon and what happens when the player walks into a wall, a door, a chest or an enemy. Seng should also explain how each area on the fixed map in Worlds gets a room from its list, how the map maker builds rooms from noise, how the breadth first search measures distances, how Fight plays one round, and what GameScreen puts on the screen.
 
 Zana should explain the damage formula in takeDamage and what guarding changes, how gainXp can level you up twice in one go, and how Dice.vary adds a little randomness.
 
@@ -59,5 +59,4 @@ Everyone should also be able to say in one sentence what the other three parts o
 ## Before the demo
 
 - The game starts, and I can finish a fight, buy something and use the Lost Realm.
-- The tests pass when I run them.
 - I can explain every method that has my name on it without reading from the code.

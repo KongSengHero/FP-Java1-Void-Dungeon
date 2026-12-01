@@ -18,7 +18,8 @@ public class ShopScreen {
             Area shop = game.currentArea();
             clearAll();
             println();
-            println(paint(YELLOW, "SACRED EXCHANGE         ") + paint(YELLOW, p.gold + "⛁"));
+            println(paint(YELLOW, "SACRED EXCHANGE         "));
+            println(paint(YELLOW, p.gold + " ⛁   ") + paint(GREEN, p.potionCount() + " ⚱"));
             println();
             for (int i = 0; i < shop.shopStock.size(); i++) {
                 Item it = shop.shopStock.get(i);
@@ -38,7 +39,7 @@ public class ShopScreen {
             int i = c - '1';
             if (i >= 0 && i < shop.shopStock.size()) {
                 Item it = shop.shopStock.get(i);
-                message = game.buy(i) ? paint(GREEN, "Bought " + it.name + ". Added to inventory; equip/use it with i.")
+                message = game.buy(i) ? paint(GREEN, "Bought " + it.name + "!")
                         : paint(RED, "Not enough ⛁.");
             }
         }

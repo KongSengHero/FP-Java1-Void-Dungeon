@@ -3,7 +3,6 @@ package ui;
 import materials.Item;
 import materials.Potion;
 import player.Player;
-import world.Game;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,8 +11,7 @@ import static ui.Term.*;
 // The potion picker used during a fight.
 public class PotionScreen {
     // Lets the player pick a potion (used in fights). Returns its inventory index, or -1 if cancelled.
-    public static int choose(Game game) {
-        Player p = game.player;
+    public static int choose(Player p) {
         List<Integer> potionIndexes = new ArrayList<Integer>();
         for (int i = 0; i < p.inventory.size(); i++) {
             if (p.inventory.get(i) instanceof Potion) potionIndexes.add(i);

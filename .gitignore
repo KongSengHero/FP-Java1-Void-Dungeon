@@ -1,6 +1,7 @@
 removed/
 test/
 out/
+tools/
 
 # --- Compiled Class / Build Files ---
 *.class

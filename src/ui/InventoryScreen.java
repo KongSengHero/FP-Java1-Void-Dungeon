@@ -24,8 +24,8 @@ public class InventoryScreen {
 
             clearAll();
             println();
-            println(paint(YELLOW, "INVENTORY") + "     ATK " + p.getAttack()
-                    + "   DEF " + p.getDefense() + "   Crit " + (int) p.critChance() + "%");
+            println(paint(YELLOW, "INVENTORY") + "     " + paint(RED, "ATK " + p.getAttack())
+                    + "   " + paint(BLUE, "DEF " + p.getDefense()) + "   " + paint(ORANGE, "Crit " + (int) p.critChance() + "%"));
             println("Equipped weapon: " + p.weapon.name + dim("  " + p.weapon.stats()));
             println("Equipped armor:  " + p.armor.name + dim("  " + p.armor.stats()));
             println();

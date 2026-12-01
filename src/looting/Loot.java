@@ -1,11 +1,12 @@
 package looting;
 
-import materials.Armor;
 import materials.Gear;
+import materials.Item;
 import materials.Potion;
-import materials.Weapon;
 import player.Hero;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Random;
 
 public class Loot {
@@ -36,32 +37,31 @@ public class Loot {
         return t;
     }
 
-    // Gear tier found in chests: tier 1 near the start, at most tier 3.
+    // Gear tier found in chests: Iron (1) up to 3 steps from the start, then Obsidian (2).
     private static int chestTier(int distance) {
-        int tier = 1;
-        if (distance > 1) {
-            tier = 1 + (distance - 1) / 3;
-        }
-        return Math.min(tier, 3);
+        return distance <= 3 ? 1 : 2;
     }
 
-    // Gear tier sold in the shop: grows with distance, but any shop can also roll
-    // Void gear (10%) or Obsidian or better (20%). At most tier 4.
+    // Gear tier sold in the shop: Void (3) 10% of the time or 7+ steps away,
+    // Obsidian (2) 20% of the time or 5+ steps away, otherwise Iron (1).
     private static int shopTier(int distance, Random rnd) {
-        int tier = (distance + 1) / 2;
         int roll = rnd.nextInt(100);
-        if (roll < 10)
-            tier = 4;
-        else if (roll < 30)
-            tier = Math.max(tier, 3);
-        return Math.min(tier, 4);
+        if (roll < 10 || distance >= 7)
+            return 3;
+        if (roll < 30 || distance >= 5)
+            return 2;
+        return 1;
     }
 
-    public static Weapon shopWeapon(Hero hero, int distance, Random rnd) {
-        return Gear.weapon(hero.name, shopTier(distance, rnd));
-    }
-
-    public static Armor shopArmor(Hero hero, int distance, Random rnd) {
-        return Gear.armor(hero.name, shopTier(distance, rnd));
+    // What the shop sells: all four potions, one weapon and one armor.
+    public static List<Item> shopStock(Hero hero, int distance, Random rnd) {
+        List<Item> stock = new ArrayList<Item>();
+        stock.add(Potion.healing());
+        stock.add(Potion.mana());
+        stock.add(Potion.mixed());
+        stock.add(Potion.great());
+        stock.add(Gear.weapon(hero.name, shopTier(distance, rnd)));
+        stock.add(Gear.armor(hero.name, shopTier(distance, rnd)));
+        return stock;
     }
 }

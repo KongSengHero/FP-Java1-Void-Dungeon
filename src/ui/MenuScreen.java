@@ -41,13 +41,10 @@ public class MenuScreen {
         Hero[] heroes = Hero.ALL;
         for (int i = 0; i < heroes.length; i++) {
             Hero h = heroes[i];
-            Skill first = h.skills[0];
-            Skill second = h.skills[1];
             println((i + 1) + "  " + paint(heroColor(h), String.format("%-10s", h.name)) + paint(GREEN, "  HP " + h.hp) + paint(BLUE, "  MP " + h.mana) + paint(RED, "  ATK " + h.attack) + paint(YELLOW, "  DEF " + h.defense) );
             println("   " + dim(h.description));
             println("      Guard bonus: " + h.defendBonus() + " when Defend is used.");
-            println("      " + first.name + " (" + first.mana + " MP): " + first.info());
-            println("      " + second.name + " (" + second.mana + " MP): " + second.info());
+            for (Skill s : h.skills) println("      " + s.info());
             println();
         }
         println();

@@ -2,7 +2,6 @@ package ui;
 
 import player.Hero;
 
-import java.io.*;
 import java.nio.charset.Charset;
 import java.util.*;
 
@@ -17,8 +16,15 @@ public class Term {
     private static final StringBuilder frame = new StringBuilder();
     private static final ArrayDeque<Character> pending = new ArrayDeque<Character>();
     private static final Scanner IN = new Scanner(System.in);
-    private static boolean instant = false;
-    private static BufferedReader keyReader;
+
+    // Reads single key presses without Enter. Set by InstantKeys.start(); null = use Enter.
+    static InstantReader instantKeys = null;
+
+    // What InstantKeys has to offer: read one key, and forget keys pressed earlier.
+    interface InstantReader {
+        char read();
+        void drain();
+    }
     
     // Chooses colors and key reading mode from the command-line options and the console.
     public static void setup(boolean plain, boolean enterMode) {
@@ -36,7 +42,11 @@ public class Term {
         }
         if (!enterMode) {
             System.out.print("Starting...");
-            instant = windows ? startWindowsKeys() : startUnixKeys();
+            try {
+                Class.forName("ui.InstantKeys").getMethod("start").invoke(null); // only works if InstantKeys.java exists
+            } catch (Exception e) {
+                // no InstantKeys file: keep asking for Enter
+            }
         }
     }
     
@@ -123,28 +133,8 @@ public class Term {
     // Waits for one key press and returns it.
     public static char key() {
         show();
-        try {
-            if (!instant) return typedKey();
-            if (keyReader != null) {
-                String s = keyReader.readLine();
-                if (s == null) {
-                    instant = false;
-                    return typedKey();
-                }
-                return windowsKey(s.trim());
-            }
-            int c = System.in.read();
-            if (c < 0) System.exit(0);
-            if (c == ESC && System.in.available() >= 2) {
-                System.in.read();
-                int dir = "ABCD".indexOf(System.in.read());
-                return dir < 0 ? 0 : "wsda".charAt(dir);
-            }
-            return c == '\r' ? ENTER : Character.toLowerCase((char) c);
-        } catch (IOException e) {
-            System.exit(0);
-            return 0;
-        }
+        if (instantKeys != null) return instantKeys.read();
+        return typedKey();
     }
 
     // Shows a message and waits for any key.
@@ -158,81 +148,17 @@ public class Term {
     // Throws away key presses typed earlier so they do not trigger actions.
     public static void drain() {
         pending.clear();
-        try {
-            if (keyReader != null) while (keyReader.ready()) keyReader.readLine();
-            else if (instant) while (System.in.available() > 0) System.in.read();
-        } catch (IOException e) {
-        }
+        if (instantKeys != null) instantKeys.drain();
     }
 
     // Reads a key in "type the key, then press Enter" mode.
-    private static char typedKey() {
+    static char typedKey() {
         while (pending.isEmpty()) {
             if (!IN.hasNextLine()) System.exit(0);
-            for (char c : IN.nextLine().toLowerCase().toCharArray()) if (c != ' ') pending.add(c);
-            pending.add(ENTER);
+            String line = IN.nextLine().toLowerCase().replace(" ", "");
+            if (line.isEmpty()) pending.add(ENTER); // Enter on an empty line counts as the Enter key
+            for (char c : line.toCharArray()) pending.add(c);
         }
         return pending.poll();
-    }
-
-
-    // Tries to switch the Mac/Linux terminal to instant key mode.
-    private static boolean startUnixKeys() {
-        String saved = shell("stty -g < /dev/tty");
-        if (saved == null || shell("stty -icanon -echo min 1 < /dev/tty") == null) return false;
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> shell("stty " + saved + " < /dev/tty")));
-        return true;
-    }
-
-    // Runs a shell command and returns its output.
-    private static String shell(String command) {
-        try {
-            Process p = new ProcessBuilder("sh", "-c", command).redirectErrorStream(true).start();
-            String out = new String(p.getInputStream().readAllBytes()).trim();
-            return p.waitFor() == 0 ? out : null;
-        } catch (Exception e) {
-            return null;
-        }
-    }
-
-
-    // Tries to start the Windows instant key reader (PowerShell).
-    private static boolean startWindowsKeys() {
-        String script = "$p=" + ProcessHandle.current().pid() + ";"
-                + "if([Console]::IsInputRedirected){[Console]::Out.WriteLine('NOKEYS');exit};"
-                + "[Console]::Out.WriteLine('READY');$n=0;"
-                + "while($true){if([Console]::KeyAvailable){$k=[Console]::ReadKey($true);"
-                + "if([int]$k.KeyChar -ne 0){[Console]::Out.WriteLine([int]$k.KeyChar)}else{[Console]::Out.WriteLine($k.Key.ToString())}}"
-                + "else{Start-Sleep -Milliseconds 15;$n++;if($n%100 -eq 0 -and -not(Get-Process -Id $p -ErrorAction SilentlyContinue)){exit}}}";
-        try {
-            Process helper = new ProcessBuilder("powershell", "-NoLogo", "-NoProfile", "-Command", script)
-                    .redirectInput(ProcessBuilder.Redirect.INHERIT).redirectError(ProcessBuilder.Redirect.DISCARD).start();
-            Runtime.getRuntime().addShutdownHook(new Thread(helper::destroyForcibly));
-            BufferedReader reader = new BufferedReader(new InputStreamReader(helper.getInputStream()));
-            for (int i = 0; i < 400 && !reader.ready() && helper.isAlive(); i++) Thread.sleep(25);
-            if (reader.ready() && "READY".equals(reader.readLine())) {
-                keyReader = reader;
-                return true;
-            }
-            helper.destroyForcibly();
-        } catch (Exception e) {
-        }
-        return false;
-    }
-
-    // Converts the text sent by the Windows key reader into a key character.
-    private static char windowsKey(String s) {
-        switch (s) {
-            case "UpArrow": return 'w';
-            case "DownArrow": return 's';
-            case "RightArrow": return 'd';
-            case "LeftArrow": return 'a';
-        }
-        try {
-            int c = Integer.parseInt(s);
-            return c == '\r' ? ENTER : Character.toLowerCase((char) c);
-        } catch (NumberFormatException e) {
-            return 0;
-        }
     }
 }
