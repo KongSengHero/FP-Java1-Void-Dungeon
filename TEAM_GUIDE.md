@@ -1,147 +1,63 @@
-# Void-Dungeon — Team Exercise & Division Guide
+# Void-Dungeon Team Guide
 
-Welcome! Our game is **Void-Dungeon**: walk through a dungeon of 12–13 areas, fight monsters, shop at the
-**Sacred Exchange**, grow stronger in the **Lost Realm**, and defeat the **Void Dragon**.
+This started as a four person exercise: the structure of every class was given, and each of us filled in the logic. That work is done and the game is finished and playable. This guide now records who built what, how the code is laid out, and what each of us should be ready to explain in the demo.
 
-Every file in `src/model/` is a **starter exercise**: the structure is there, the logic is missing.
-You fill in the methods marked `// TODO: Member X`. At the bottom of every file the complete
-**reference solution** is written inside a comment (`SOLUTION / REFERENCE IMPLEMENTATION`).
-Every file has a **self-test**: run it and it tells you what is right and what is wrong.
+## Who built what
 
-> The `src/ui/` screens and `Main.java` are already finished. You do not write them, but you **own** them:
-> read them, run them, and be able to explain how they use your model classes.
-
----
-
-## 👥 4-Member Team Division
-
-| Member | Files to complete (`src/model/`) | Screens you own (`src/ui/`, `src/Main.java`) | What you are responsible for |
-| :--- | :--- | :--- | :--- |
-| **Member 1 (Seng)** | `WorldMap.java`<br>`Area.java`<br>`Game.java` | `Main.java`<br>`Term.java`<br>`Menu.java`<br>`RoomScreen.java` | The dungeon itself: the 5×5 world map and boss distance, the 11×17 rooms with walls and doors, building the whole game, walking, chests, shop and Lost Realm, the combat round, and the screens you see while walking around. |
-| **Member 2 (Zana)** | `Dice.java`<br>`Fighter.java`<br>`Player.java` | Luck and damage rules, defense and guarding, the player's stats, equipment, potions, mana, XP and levels, and the fight screen. |
-| **Member 3 (Sak)** | `Skill.java`<br>`Hero.java`<br>`Enemy.java`<br>`Boss.java` | *(shares `Menu.java` with Member 1: the hero selection screen)* | Skill damage formulas, the Warrior / Mage / Rogue, the four monster kinds (Skeleton → Cyclops → Blaze → Void Guardian), and the Void Dragon with its Flame Breath. Also keeps the **test list** and the **README / report** for the team. |
-| **Member 4 (Nett)** | `Item.java`<br>`Weapon.java`<br>`Armor.java`<br>`Potion.java`<br>`Loot.java` | Items and their stats, the four potions, the four gear tiers, chest loot and shop gear, and the inventory, potion picker and shop screens. (`Treasure.java` is a tiny finished data class.) |
-
-Number of `TODO`s: Member 1 has 25, Member 2 has 22, Member 3 has 15 (plus the paperwork), Member 4 has 25.
-The shares are close to equal; swap a small file between two members if you prefer a different split.
-
----
-
-## 🧭 What to do first: order of work
-
-Some files need other files to work. Start with the ones that need nothing, so nobody waits.
-
-| Step | Files (owner) | Needs |
+| Member | Classes written | Screens owned |
 | :--- | :--- | :--- |
-| 1 | `Dice` (M2), `WorldMap` (M1), `Item` + `Weapon` + `Armor` + `Potion` (M4), `Skill` constructor (M3) | nothing — **everyone can start today** |
-| 2 | `Fighter` (M2) | `Dice` |
-| 3 | `Hero` (M3), `Enemy` (M3), `Loot` (M4), `Skill` damage (M3) | `Weapon`, `Armor`, `Potion`, `Fighter`, `Dice` |
-| 4 | `Player` (M2), `Boss` (M3) | `Fighter`, `Hero`, `Potion`, `Enemy`, `Skill` |
-| 5 | `Area` (M1) | `WorldMap`, `Enemy`, `Boss`, `Loot`, `Potion` |
-| 6 | `Game` (M1) | everything |
+| Seng | WorldMap, Area, Game | Main, Term, MenuScreen, GameScreen, HelpScreen |
+| Zana | Dice, Fighter, Player | FightingScreen |
+| Sak | Skill, Hero, Enemy, Boss | the hero selection part of Menu, plus the README and the test list |
+| Nett | Item, Weapon, Armor, Potion, Gear, Loot | InventoryScreen, PotionScreen, ShopScreen |
 
-If you are **blocked** because a teammate's file is not done yet, open that file, scroll to the bottom,
-and copy their reference solution into the top part **on your own computer only**. Do not commit it for them.
+Treasure is a tiny data class and does not belong to anyone in particular. The screens were handed to us finished, but each person still owns theirs, which means reading it, running it, and being able to say how it uses their classes.
 
----
+## How the code is organized
 
-## 🛠️ How to complete a file
+The source used to be one big folder of model classes. It is now split by what the classes are about, so it is easier to find things and to work on one area without bumping into the others.
 
-1. Open your file in `src/model/` (for example `Dice.java`).
-2. Read the big comment at the top: *Task Description*, *What to do*, *Expected Output* and *Hints*.
-3. Find each `// TODO: Member X`. Read the steps in the comments, then replace the placeholder
-   (`return 0;`, `return null;`, an empty body…) with your real code.
-4. Run the file's self-test (see below). Fix what it complains about. Repeat.
-5. You are done when the run ends with:
-   ```text
-   [SUCCESS] <ClassName> self-test passed successfully!
-   ```
-6. Above **every method you write**, keep the one-line comment and add who wrote it, for example:
-   `// Written by: Sokha`. If you cannot explain a method you wrote, ask a teammate before the demo.
-7. Stuck for more than 20 minutes? Read the reference solution at the bottom of the file, close it,
-   and write the code again **without looking**. Copy-pasting teaches nothing.
+```
+src/
+  Main.java
+  world/       Game, WorldMap, Area            (Seng)
+  player/      Player, Hero, Skill             (Zana and Sak)
+  fighting/    Fighter, Enemy, Boss, Dice      (Zana and Sak)
+  materials/   Item, Weapon, Armor, Potion, Gear (Nett)
+  looting/     Loot, Treasure                  (Nett)
+  ui/          Term, MenuScreen, GameScreen, HelpScreen, FightingScreen,
+               InventoryScreen, PotionScreen, ShopScreen
+```
 
-### Running the self-tests
+One rule holds everything together: the `ui` folder may use the game folders, but the game folders never use `ui`. Nothing outside `ui` prints or reads input, so every rule can be tested without a screen.
 
-**With the batch runner** (Windows) or the shell runner (Mac / Linux), from the `exercise` folder:
+When you write a new class, put it in the folder that matches its job. If you find yourself importing from a folder and it feels wrong, talk to the team before adding the import.
+
+## Running
+
+To play, double-click `run.bat` on Windows or run `./run.sh` on Mac and Linux. If the colors look wrong, add `--plain`.
+
+To compile and run by hand:
 
 ```powershell
-.\test_member.bat 1
-```
-```sh
-./test_member.sh 1
-```
-Use `1`, `2`, `3` or `4` for your own files, or `all` for everything (it ends with `FeatureTest`, which needs
-every file finished).
-
-**One file only, in VS Code:** click **Run** above `public static void main(String[] args)`.
-
-**One file only, in the terminal:**
-
-```powershell
-javac -d out -sourcepath src src/model/Dice.java
-java -cp out model.Dice
+javac -d out -sourcepath src src/Main.java
+java -cp out Main
 ```
 
-### Reading a failed test
+## What to be ready to explain in the demo
 
-- `AssertionError: ...` — the message says what was expected. Read it carefully.
-- `NullPointerException ... is null` — you have not stored that value yet (usually the constructor), or a
-  method still returns the placeholder `null`.
-- The self-test of a file can also fail because a **teammate's** file is not finished (see the order of
-  work above). Check the stack trace: if it points into another member's file, it is not your bug.
+Seng should be able to describe how Game builds the dungeon and what happens when the player walks into a wall, a door, a chest or an enemy. Seng should also explain how WorldMap finds the boss area with a breadth first search, and what GameScreen puts on the screen.
 
----
+Zana should explain the damage formula in takeDamage and what guarding changes, how gainXp can level you up twice in one go, and how Dice.vary adds a little randomness.
 
-## 🎮 Playing the finished game
+Sak should explain how a Skill works out its damage, how Enemy.create picks an enemy kind from the distance to the start, and how the Void Dragon announces its Flame Breath and gets enraged at low HP.
 
-When all four members have passed their tests:
+Nett should explain the gear stats in Gear and how Loot picks a tier, how isUpgradeFor compares two pieces of gear, why potions stay in the shop while gear is sold once, and how InventoryScreen pages through the inventory.
 
-- **Windows:** double-click `run.bat`  (or `.\run.bat --plain` if the colors look wrong)
-- **Mac / Linux:** `./run.sh`
-- **Regression test:** `test_member.bat all` — runs all 15 self-tests and `FeatureTest`.
-- **Balance check (optional):** `javac -d out -sourcepath src test/BalanceTest.java` then `java -cp out BalanceTest 500`.
+Everyone should also be able to say in one sentence what the other three parts of the game do.
 
----
+## Before the demo
 
-## 🧩 What each member should be able to explain in the demo
-
-- **Member 1:** how `Game` builds the dungeon and what happens when the player walks into a wall, a door,
-  a chest and an enemy; how `WorldMap` finds the boss area (breadth-first search); what `RoomScreen` shows.
-- **Member 2:** the damage formula in `takeDamage` (and what Guard changes); how `gainXp` can level up twice;
-  how `Dice.vary` works.
-- **Member 3:** how a `Skill` computes damage; how `Enemy.create` picks a kind by distance; how the Void
-  Dragon announces and uses Flame Breath, and how it enrages.
-- **Member 4:** the tiers in `Loot`, how `isUpgradeFor` compares gear, why potions stay in the shop while gear
-  is sold once, and how `InventoryScreen` pages through the inventory.
-
-Everybody should also understand, in one sentence each, what the **other three** parts of the game do.
-
----
-
-## 📁 Folder layout
-
-```text
-exercise/
-  TEAM_GUIDE.md      this file
-  test_member.bat    self-test runner for Windows   (test_member.sh for Mac / Linux)
-  run.bat / run.sh   start the finished game
-  src/
-    Main.java        finished: starts the game
-    model/           THE RULES: your exercise files (stubs + solution at the bottom)
-    ui/              finished screens: only draw and read keys
-  test/
-    FeatureTest.java checks everything together after all four are done
-    BalanceTest.java bots play full games to check the difficulty
-```
-
-The rule: `ui` may use `model`, never the other way around. That is why every model class can be tested
-without a screen.
-
-## ✅ Final checklist
-
-- [ ] My files all end with `[SUCCESS]` in `test_member`.
-- [ ] `test_member all` passes (needs all four members).
-- [ ] The game starts with `run.bat` / `./run.sh` and I can finish a fight, buy an item, use the Lost Realm.
-- [ ] Every method I wrote has a comment with what it does and who wrote it.
-- [ ] I can explain every method that has my name on it, without looking at the solution.
+- The game starts, and I can finish a fight, buy something and use the Lost Realm.
+- The tests pass when I run them.
+- I can explain every method that has my name on it without reading from the code.

@@ -1,4 +1,5 @@
-import model.*;
+import player.Hero;
+import world.Game;
 import ui.*;
 import java.util.Random;
 
@@ -15,11 +16,11 @@ public class Main {
         }
         Term.setup(plain, lines);
 
-        while (Menu.title()) {
-            Hero hero = Menu.chooseHero();
+        while (MenuScreen.title()) {
+            Hero hero = MenuScreen.chooseHero();
             if (hero == null) continue;
             Game game = new Game(seed == null ? new Random() : new Random(seed), hero);
-            if (new RoomScreen(game).play()) Menu.ending(game);
+            if (new GameScreen(game).play()) MenuScreen.ending(game);
         }
     }
 }
