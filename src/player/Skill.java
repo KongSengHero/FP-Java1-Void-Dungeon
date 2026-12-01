@@ -22,62 +22,33 @@ public class Skill {
     public double swing; // Random damage variation percentage.
 
     public Skill(String name, int mana, double multiplier, int bonus, int defenseScale, double swing) {
-        // Store the skill's name.
         this.name = name;
-
-        // Store how much mana the skill requires.
         this.mana = mana;
-
-        // Store the attack damage multiplier.
         this.multiplier = multiplier;
-
-        // Store the additional flat damage.
         this.bonus = bonus;
-
-        // Store how much defense contributes to the skill's damage.
         this.defenseScale = defenseScale;
-
-        // Store the percentage of random damage variation.
         this.swing = swing;
     }
 
     // Rolls the damage this skill deals when the given fighter uses it.
     public int damage(Fighter user) {
-
-        // Get the fighter's normal attack damage and multiply it by the skill
-        // multiplier.
-        // Math.round() rounds the result to the nearest whole number.
-        int power = (int) Math.round(user.attackDamage() * multiplier);
-
-        // Add the skill's bonus damage and the fighter's defense contribution.
-        power = power + bonus + user.getDefense() * defenseScale;
-
-        // Apply random damage variation based on the skill's swing percentage.
-        // For example, a 15% swing means damage can vary by approximately +/-15%.
+        int power = (int) Math.round(user.attackDamage() * multiplier) + bonus + user.getDefense() * defenseScale;
         return Dice.vary(power, swing);
     }
 
     // One line that explains the skill on the hero selection screen.
     public String info() {
 
-        // Start the description with the attack multiplier.
-        // Example: "1.85x attack roll"
-        String text = multiplier + "x attack roll";
-
-        // If the skill has bonus damage, add it to the description.
-        // Example: " + 18 bonus damage"
+        // Example: "(1.75x ATK + 18 bonus damage) x (0.80 to 1.20)"
+        String text = multiplier + "x ATK";
         if (bonus > 0) {
             text = text + " + " + bonus + " bonus damage";
         }
-
-        // If the skill uses the fighter's defense, describe that too.
-        // Example: " + 2x DEF bonus"
         if (defenseScale > 0) {
-            text = text + " + " + defenseScale + "x DEF bonus";
+            text = text + " + " + defenseScale + "x DEF";
         }
 
-        // Convert the swing value into a percentage and finish the description.
-        // Example: " (final swing +/-15%)."
-        return text + " (final swing +/-" + Math.round(swing * 100) + "%).";
+        // The final swing multiplies the whole total by a random number in this range.
+        return "(" + text + ") x (" + String.format(java.util.Locale.ROOT, "%.2f to %.2f", 1 - swing, 1 + swing) + ")";
     }
 }

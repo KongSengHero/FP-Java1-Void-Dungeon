@@ -51,11 +51,9 @@ public class WorldMap {
 
     // Picks one of the fixed maps at random and finds the start and the boss area.
     public void useFixedMap(Random rnd) {
-        int[][] chosen = FIXED_MAPS[rnd.nextInt(FIXED_MAPS.length)];
-        map = new int[SIZE][SIZE];
+        map = FIXED_MAPS[rnd.nextInt(FIXED_MAPS.length)];
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
-                map[r][c] = chosen[r][c];
                 if (map[r][c] == 2) {
                     startRow = r;
                     startCol = c;

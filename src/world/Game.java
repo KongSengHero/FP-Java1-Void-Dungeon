@@ -43,7 +43,7 @@ public class Game {
         player = new Player(hero);
         world.useFixedMap(rnd);
 
-        List<Area> normalAreas = createAreas();
+        List<Area> normalAreas = createAreas(rnd);
         placeSpecialAreas(normalAreas, rnd);
         fillAreas(normalAreas, rnd);
         placePlayerAtStart();
@@ -51,13 +51,13 @@ public class Game {
 
     // Creates an Area for every cell of the map. Marks the start and boss areas and
     // returns all the others.
-    private List<Area> createAreas() {
+    private List<Area> createAreas(Random rnd) {
         List<Area> others = new ArrayList<Area>();
         for (int r = 0; r < WorldMap.SIZE; r++) {
             for (int c = 0; c < WorldMap.SIZE; c++) {
                 if (!world.isArea(r, c))
                     continue;
-                Area area = new Area(world, r, c);
+                Area area = new Area(world, r, c, rnd);
                 areas[r][c] = area;
                 if (r == world.startRow && c == world.startCol)
                     area.type = Area.START;
@@ -101,7 +101,7 @@ public class Game {
         for (int r = 0; r < WorldMap.SIZE; r++) {
             for (int c = 0; c < WorldMap.SIZE; c++) {
                 if (areas[r][c] != null)
-                    areas[r][c].populate(world.dist[r][c], rnd);
+                    areas[r][c].populate(player.hero, world.dist[r][c], rnd);
             }
         }
     }
@@ -177,6 +177,7 @@ public class Game {
         fighting = enemy;
         fightRow = r;
         fightCol = c;
+        startRound(); // blank out the numbers of the previous fight
     }
 
     // Gives the player the gold and item of the chest and removes the chest.
@@ -278,11 +279,7 @@ public class Game {
         player.gold += reward;
         player.gainXp(xpGain);
         if (area.type == Area.BOSS) {
-            for (int r = Area.CENTER_ROW - 1; r <= Area.CENTER_ROW + 1; r++) {
-                for (int c = Area.CENTER_COL - 1; c <= Area.CENTER_COL + 1; c++) {
-                    area.objects[r][c] = Area.NONE;
-                }
-            }
+            area.placeCenterObject(Area.NONE);
             won = true;
         } else {
             area.objects[fightRow][fightCol] = Area.NONE;
@@ -291,19 +288,18 @@ public class Game {
         }
     }
 
-    // Buys the shop item at this position if the player has enough gold. Gear is
-    // sold only once; potions are not.
-    public void buy(int index) {
+    // Buys the shop item at this position. Returns false if there is not enough gold.
+    // Gear is sold only once; potions are not.
+    public boolean buy(int index) {
         Area area = currentArea();
-        if (index < 0 || index >= area.shopStock.size())
-            return;
         Item item = area.shopStock.get(index);
         if (player.gold < item.price)
-            return;
+            return false;
         player.gold -= item.price;
         player.inventory.add(item);
         if (!(item instanceof Potion))
             area.shopStock.remove(index);
+        return true;
     }
 
     // The letter shown for this area on the small map.

@@ -30,8 +30,4 @@ public class Potion extends Item {
     public String stats() {
         return healHp + " HP, " + mana + " MP";
     }
-
-    public String typeName() {
-        return "POTION";
-    }
 }

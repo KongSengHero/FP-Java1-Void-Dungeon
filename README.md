@@ -18,7 +18,7 @@ A few options can go after the command, for example `./run.sh --plain`:
 
 Keys work instantly, so you never need to press Enter. If the console cannot do that (some IDE consoles, or Windows without PowerShell), the game notices and asks for Enter after each input. In that mode you can type several keys at once, like `wwdd`.
 
-While walking, use `w a s d` or the arrow keys. Press `i` for the inventory, `?` for help and `q` to quit. Walking into something uses it: `M` is an enemy, `C` is a chest, `SS` is the Sacred Exchange shop, `RR` is the Lost Realm and `DD` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows all 13 areas.
+While walking, use `w a s d` or the arrow keys. Press `i` for the inventory, `?` for help and `q` to quit. Walking into something uses it: `E` is an enemy, `C` is a chest, `HH` is the Sacred Exchange shop, `LR` is the Lost Realm and `BB` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows all 13 areas.
 
 In a fight, press `1` to attack, `2` or `3` for your two skills, `4` to defend, and `i` or `5` to pick a potion. You cannot change gear in the middle of a fight, and you cannot run away.
 
@@ -30,11 +30,11 @@ In the inventory, pick a numbered item to equip a weapon or armor, or to drink a
 
 **Inventory.** Your starting gear and everything you find or buy stays in the inventory, and nothing is equipped automatically. Every potion is its own row, and choosing it drinks it. Armor changes your maximum HP, but putting it on does not heal you.
 
-**Fighting.** You and the enemy take turns. Defending doubles your defense against the next hit and also restores something: 12 HP for the Warrior, 15 MP for the Mage, or 5 HP and 5 MP for the Rogue. Skills are based on a normal attack roll, so your weapon and critical hits matter for them too. The hero selection screen shows each skill's mana cost and damage.
+**Fighting.** You and the enemy take turns. Defending doubles your defense against the next hit and also restores something: 12 HP for the Warrior, 15 MP for the Mage, or 5 HP and 5 MP for the Rogue. Skills are based on a normal attack roll, so your weapon and critical hits matter for them too. The hero selection screen shows each skill's mana cost and damage. For example, (1.75x ATK + 18 bonus damage) x (0.80 to 1.20) means the attack roll is multiplied and the bonus added, then the total is multiplied by a random number in that range.
 
 **Potions.** There are four kinds. The Healing Potion gives 110 HP, the Mana Potion gives 60 MP, the Mixed Potion gives 75 HP and 30 MP, and the Great Potion gives 140 HP and 55 MP. Chests mostly drop the Mixed and single-stat ones, and Great Potions are rare. The Sacred Exchange sells all four.
 
-**Loot.** A chest holds a potion 28 percent of the time, a weapon 8 percent, armor 8 percent, and only gold the other 56 percent. Gear from chests stops at tier 3, and the Sacred Exchange is the only place to get tier 4. Normal enemies give gold and XP but never drop equipment.
+**Loot.** A chest holds a potion 28 percent of the time, a weapon 8 percent, armor 8 percent, and only gold the other 56 percent. Gear from chests stops at tier 3, and the Sacred Exchange is the only place to get tier 4. Every shop has a 10 percent chance per gear slot to sell Void gear and a 20 percent chance to sell Obsidian or better, however close it is to the start. Otherwise the tier grows with distance. Chest and shop gear is named for your hero: the Warrior finds claymores, the Mage wands and robes, and the Rogue daggers and cloaks. Normal enemies give gold and XP but never drop equipment.
 
 **Progress.** Each level needs 1.5 times the XP of the one before. Leveling up gives +25 HP, +15 MP, +4 attack, +2 defense and a full refill. The Lost Realm can be used once and gives +30 max HP, +10 max MP and a full refill.
 
@@ -63,33 +63,24 @@ src/
     Weapon.java
     Armor.java
     Potion.java
+    Gear.java            every fixed weapon and armor with its stats, for each hero (edit numbers here)
   looting/             where items come from
-    Loot.java            the four gear tiers, potion odds, chest contents and shop stock
+    Loot.java            potion odds, chest contents and which gear tier the shop sells
     Treasure.java        a small holder for what a chest contains
   ui/                  what the player sees, with no game rules in it
     Term.java            colors, bars, drawing and reading single key presses
-    Menu.java            title screen, hero selection and the ending
-    RoomScreen.java      the main screen with status bar, room, minimap and rewards
-    CombatScreen.java    the fight screen
-    InventoryScreen.java inventory, potion picker and the Sacred Exchange
-test/
-  FeatureTest.java     quick checks for potions, Guard, the Mage and loot rates
-  BalanceTest.java     bots play full games to compare the heroes
+    MenuScreen.java      title screen, hero selection and the ending
+    GameScreen.java      the main screen with status bar, room, minimap and rewards
+    FightingScreen.java  the fight screen
+    InventoryScreen.java inventory, equipping gear and drinking potions
+    PotionScreen.java    the potion picker used in a fight
+    ShopScreen.java      the Sacred Exchange
+    HelpScreen.java      the how-to-play screen
 ```
 
 The one rule is that `ui` can use the game packages but the game packages never use `ui`. That is why the balance test can play whole games without drawing anything. When you add a feature, change the rules in the right package first, then show it in one screen under `ui`.
 
 When you add a new class, put it in the folder that matches what it is. If none of them fit, that is usually a sign you need a new folder rather than a bigger one.
-
-## Testing
-
-Run `./test.sh` (or `test.bat` on Windows) for the feature checks. Add a number to also run the balance bots, for example `./test.sh 1000` plays 1000 games for each hero and strategy.
-
-The balance run is a simulation, not proof that every hero is equally strong. Compare all four strategies after any change and look for big gaps between heroes. Skipping fights should always stay a poor plan, because kills are the main source of XP and gold.
-
-If you need to adjust numbers, enemy stats live in `Enemy`, the dragon in `Boss`, heroes in `Hero`, skills in `Skill`, level ups in `Player.gainXp`, chest and shop contents in `Loot`, potion types in `Potion`, and damage blocking in `Fighter.takeDamage`.
-
-Please do not raise chest gear drop rates to rescue a weak build. That makes the Sacred Exchange pointless again. Tune enemy rewards, shop prices and boss toughness instead.
 
 ## Troubleshooting
 

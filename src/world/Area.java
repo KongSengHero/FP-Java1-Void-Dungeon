@@ -6,6 +6,7 @@ import looting.Loot;
 import looting.Treasure;
 import materials.Item;
 import materials.Potion;
+import player.Hero;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,8 +43,9 @@ public class Area {
     public static final int[] ENTRY_ROW = { 1, 5, 9, 5 };
     public static final int[] ENTRY_COL = { 8, 15, 8, 1 };
 
-    // Spots ('E') where enemies and chests may stand. One layout is picked per
-    // area.
+    // The room pictures: '#' wall, '.' floor, 'E' a floor spot where an enemy or
+    // chest may stand. One layout is picked per area. Doors are cut into the walls
+    // later, and the 3 x 3 center and the door entry spots must stay free.
     public static final String[][] FIXED_MAPS = {
             {
                     "#################",
@@ -101,25 +103,24 @@ public class Area {
     public boolean realmUsed = false;
     public List<Item> shopStock = new ArrayList<Item>();
 
-    public Area(WorldMap world, int row, int col) {
+    private final String[] layout; // the FIXED_MAPS picture this area is built from
+
+    public Area(WorldMap world, int row, int col, Random rnd) {
         this.row = row;
         this.col = col;
+        layout = FIXED_MAPS[rnd.nextInt(FIXED_MAPS.length)];
         for (int d = 0; d < 4; d++) {
             doors[d] = world.isArea(row + WorldMap.DR[d], col + WorldMap.DC[d]);
         }
         buildTiles();
     }
 
-    // Fills the tiles: walls around the edge, floor inside, and doors where a
-    // neighbor area exists.
+    // Reads the walls and floor straight from the layout ('#' is wall), then cuts
+    // doors where a neighbor area exists.
     private void buildTiles() {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
-                boolean border = (r == 0 || r == ROWS - 1 || c == 0 || c == COLS - 1);
-                if (border)
-                    tiles[r][c] = WALL;
-                else
-                    tiles[r][c] = FLOOR;
+                tiles[r][c] = layout[r].charAt(c) == '#' ? WALL : FLOOR;
             }
         }
         for (int c = 7; c <= 9; c++) {
@@ -136,9 +137,8 @@ public class Area {
         }
     }
 
-    // Puts 0 to 4 enemies or chests on random spots of one of the fixed layouts.
+    // Puts 0 to 4 enemies or chests on random 'E' spots of this area's layout.
     public void placeRandomObjects(Random rnd) {
-        String[] layout = FIXED_MAPS[rnd.nextInt(FIXED_MAPS.length)];
         List<int[]> spots = new ArrayList<int[]>();
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
@@ -170,13 +170,13 @@ public class Area {
 
     // Creates the real enemies, chest contents, boss and shop stock. distance =
     // steps from the start area.
-    public void populate(int distance, Random rnd) {
+    public void populate(Hero hero, int distance, Random rnd) {
         for (int r = 0; r < ROWS; r++) {
             for (int c = 0; c < COLS; c++) {
                 if (objects[r][c] == ENEMY)
                     enemies[r][c] = Enemy.create(distance, rnd);
                 if (objects[r][c] == CHEST)
-                    chests[r][c] = Loot.rollChest(distance, rnd);
+                    chests[r][c] = Loot.rollChest(hero, distance, rnd);
             }
         }
         if (type == BOSS)
@@ -186,8 +186,8 @@ public class Area {
             shopStock.add(Potion.mana());
             shopStock.add(Potion.mixed());
             shopStock.add(Potion.great());
-            shopStock.add(Loot.shopWeapon(distance, rnd));
-            shopStock.add(Loot.shopArmor(distance, rnd));
+            shopStock.add(Loot.shopWeapon(hero, distance, rnd));
+            shopStock.add(Loot.shopArmor(hero, distance, rnd));
         }
     }
 

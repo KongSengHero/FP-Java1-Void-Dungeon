@@ -16,16 +16,11 @@ public class Weapon extends Item {
         return "+" + attack + " ATK, " + crit + "% crit";
     }
 
-    public String typeName() {
-        return "WEAPON";
-    }
-
     // Better if it hits harder, or hits the same but crits more.
     public boolean isUpgradeFor(Player player) {
         Weapon current = player.weapon;
-        if (attack != current.attack) {
+        if (attack != current.attack)
             return attack > current.attack;
-        }
         return crit > current.crit;
     }
 }

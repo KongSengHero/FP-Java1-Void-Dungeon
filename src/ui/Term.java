@@ -41,14 +41,14 @@ public class Term {
     }
     
     // Starts a new screen (the text is shown when key() or pause() is called).
-    public static void clear() {
+    public static void clearAll() {
         frame.setLength(0);
-        frame.append(colors ? "\033[H" : "\n" + rule(40) + "\n\n");
+        frame.append(colors ? "\033[2J\033[3J\033[H" : "\n" + rule(40) + "\n\n");
     }
-    
+
     // Adds one line to the screen being built.
     public static void println(String line) {
-        frame.append(line).append(colors ? "\033[K" : "").append('\n');
+        frame.append(line).append('\n');
     }
     
     // Adds an empty line.
@@ -57,7 +57,7 @@ public class Term {
     // Prints everything built so far in one go.
     private static void show() {
         if (frame.length() == 0) return;
-        System.out.print(frame + (colors ? "\033[J" : ""));
+        System.out.print(frame);
         System.out.flush();
         frame.setLength(0);
     }
@@ -79,16 +79,39 @@ public class Term {
         return YELLOW;
     }
 
-    // Green when health is fine, red when it is below 30%.
-    public static String hpColor(int hp, int max) {
-        return hp * 10 > max * 3 ? GREEN : RED;
-    }
 
     // Draws a bar like [#####-----] filled according to value / max.
     public static String bar(int value, int max, int width, String color) {
         int filled = max == 0 ? 0 : (int) ((long) width * value / max);
         if (value > 0 && filled == 0) filled = 1;
-        return paint(color, (ascii ? "#" : "█").repeat(filled)) + dim((ascii ? "-" : "░").repeat(width - filled));
+        return paint(color, (ascii ? "#" : "■").repeat(filled)) + dim((ascii ? "#" : "■").repeat(width - filled));
+    }
+
+    // Grays the text out when the condition is false (for options the player cannot use right now).
+    public static String dimUnless(boolean usable, String text) {
+        return usable ? text : dim(text);
+    }
+
+    // Items shown per page in the inventory and potion lists.
+    public static final int PAGE_SIZE = 8;
+
+    // The page after pressing n (next) or b (back); the same page for any other key.
+    public static int turnPage(char key, int page, int pages) {
+        if (key == 'n' && page + 1 < pages) return page + 1;
+        if (key == 'b' && page > 0) return page - 1;
+        return page;
+    }
+
+    // The three help lines about paging, shown under inventory and potion lists.
+    public static void printPageKeys() {
+        println(dim("n: next page"));
+        println(dim("b: last page"));
+        println(dim("q: close"));
+    }
+
+    // True for the keys that close a list or screen.
+    public static boolean isClose(char key) {
+        return key == 'q' || key == ESC || key == ENTER;
     }
 
     // A horizontal line of the given width.
@@ -126,7 +149,7 @@ public class Term {
 
     // Shows a message and waits for any key.
     public static void pause(String message) {
-        println(dim("  " + message));
+        println(dim("" + message));
         drain();
         key();
         drain();
