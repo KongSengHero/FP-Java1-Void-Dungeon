@@ -64,6 +64,8 @@ public class Loot {
         stock.add(Potion.defense());
         stock.add(Gear.weapon(hero.name, shopTier(distance, rnd)));
         stock.add(Gear.armor(hero.name, shopTier(distance, rnd)));
+        stock.add(Gear.weapon(hero.name, shopTier(distance, rnd)));
+        stock.add(Gear.armor(hero.name, shopTier(distance, rnd)));
         return stock;
     }
 }
