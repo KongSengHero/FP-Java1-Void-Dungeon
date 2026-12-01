@@ -46,9 +46,9 @@ public class Loot {
     // Obsidian (2) 20% of the time or 5+ steps away, otherwise Iron (1).
     private static int shopTier(int distance, Random rnd) {
         int roll = rnd.nextInt(100);
-        if (roll < 10 || distance >= 7)
+        if (roll < 50 || distance >= 7)
             return 3;
-        if (roll < 30 || distance >= 5)
+        if (roll < 60 || distance >= 5)
             return 2;
         return 1;
     }
@@ -62,6 +62,8 @@ public class Loot {
         stock.add(Potion.great());
         stock.add(Potion.damage());
         stock.add(Potion.defense());
+        stock.add(Gear.weapon(hero.name, shopTier(distance, rnd)));
+        stock.add(Gear.armor(hero.name, shopTier(distance, rnd)));
         stock.add(Gear.weapon(hero.name, shopTier(distance, rnd)));
         stock.add(Gear.armor(hero.name, shopTier(distance, rnd)));
         return stock;
