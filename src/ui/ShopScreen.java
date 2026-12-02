@@ -30,7 +30,7 @@ public class ShopScreen {
             }
             println();
             println(message);
-            println(dim("press a number to buy, Enter to leave; equip items later from i"));
+            println(dim("press a number to buy, Enter to leave; equip items later from e"));
             char c = key();
             if (isClose(c)) break;
             message = "";
