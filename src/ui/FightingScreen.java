@@ -20,7 +20,7 @@ public class FightingScreen {
             draw(fight, last, true);
             char c = key();
             last = "";
-            if (c == 'i' || c == '5') {
+            if (c == 'e' || c == '5') {
                 if (p.potionCount() == 0) {
                     last = paint(RED, "No ⚱ in your inventory.");
                     continue;
@@ -83,7 +83,7 @@ public class FightingScreen {
             println(dimUnless(p.mana >= s.mana, String.format("%d  %-14s %d MP", i + 2, s.name, s.mana)));
         }
         println("4  Defend         DEF x2, " + p.hero.defendBonus());
-        println("i  Choose ⚱ x" + p.potionCount());
+        println("e  Choose         ⚱ x" + p.potionCount());
         println();
     }
 }
