@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafafa">
+<title>Void Dungeon – play in your browser</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xterm/xterm@6.0.0/css/xterm.css">
+<style>
+  /* Same look as the Realtime Chatting app: zinc colors, white cards, quiet text. */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body { background: #fafafa; color: #18181b; font-family: ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+         display: flex; flex-direction: column; align-items: center; padding: 24px 16px; gap: 16px; }
+  header { width: 100%; max-width: 900px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: 18px; font-weight: 600; }
+  .muted { margin: 2px 0 0; font-size: 14px; color: #71717a; }
+  .btn { display: inline-flex; align-items: center; border-radius: 8px; padding: 8px 12px; font-size: 14px; font-weight: 500;
+         text-decoration: none; cursor: pointer; transition: background-color .15s; border: 1px solid #e4e4e7; background: #fff; color: #3f3f46; }
+  .btn:hover { background: #f4f4f5; }
+  .btn.primary { background: #18181b; border-color: #18181b; color: #fff; }
+  .btn.primary:hover { background: #3f3f46; }
+  .actions { display: flex; gap: 8px; }
+  .card { border: 1px solid #e4e4e7; border-radius: 12px; background: #fff; padding: 12px; max-width: 100%; }
+  #term { background: #09090b; border-radius: 8px; padding: 10px; overflow: hidden; }
+  footer { font-size: 14px; color: #71717a; text-align: center; }
+  kbd { font-family: ui-monospace, monospace; font-size: 12px; border: 1px solid #e4e4e7; border-radius: 4px; padding: 1px 5px; background: #fff; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Void Dungeon</h1>
+    <p class="muted">A terminal dungeon crawler, running right in your browser.</p>
+  </div>
+  <div class="actions">
+    <button class="btn" onclick="location.reload()">Restart</button>
+    <a class="btn primary" href="https://github.com/KongSengHero/Asterion-FP-Java1" target="_blank" rel="noopener">Source code</a>
+  </div>
+</header>
+<main class="card"><div id="term"></div></main>
+<footer>Move with <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows, <kbd>Enter</kbd> to confirm, <kbd>?</kbd> for help.</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@xterm/xterm@6.0.0/lib/xterm.js"></script>
+<script>
+  // Fixed grid big enough for every screen; the font shrinks to fit small windows.
+  const COLS = 90, ROWS = 32;
+  const fontSize = () => Math.max(7, Math.min(17, Math.floor(Math.min((innerWidth - 80) / COLS / 0.6, (innerHeight - 190) / ROWS / 1.2))));
+  const term = new Terminal({
+    cols: COLS, rows: ROWS, fontSize: fontSize(), convertEol: true, cursorBlink: false, cursorInactiveStyle: 'none',
+    fontFamily: 'ui-monospace, Consolas, "Cascadia Mono", Menlo, "DejaVu Sans Mono", monospace',
+    theme: { background: '#09090b', cursor: '#09090b' },
+  });
+  term.open(document.getElementById('term'));
+  term.focus();
+  addEventListener('click', () => term.focus()); // keys keep reaching the game wherever the player clicks
+  addEventListener('resize', () => { term.options.fontSize = fontSize(); });
+
+  // Bridge used by web/java: WebMain writes the screen, WebKeys waits for keys.
+  const keys = [];
+  let waiting = null;
+  window.asterion = {
+    write: text => term.write(text),
+    clearKeys: () => { keys.length = 0; },
+    waitKey: handler => {
+      if (keys.length) { const k = keys.shift(); setTimeout(() => handler(k)); }
+      else waiting = handler;
+    },
+  };
+  // Same key mapping as src/ui/InstantKeys: arrows become w a s d, Enter becomes '\n'.
+  const ARROWS = { '\x1b[A': 'w', '\x1b[B': 's', '\x1b[C': 'd', '\x1b[D': 'a' };
+  const press = key => {
+    if (waiting) { const h = waiting; waiting = null; h(key); }
+    else keys.push(key);
+  };
+  term.onData(data => {
+    if (ARROWS[data]) return press(ARROWS[data]);
+    if (data.length > 1 && data[0] === '\x1b') return; // other special keys (F1, Home, ...)
+    for (const c of data) press(c === '\r' ? '\n' : c.toLowerCase()); // fast typing can arrive as several keys at once
+  });
+</script>
+<script src="game.js"></script>
+<script>main([]);</script>
+</body>
+</html>

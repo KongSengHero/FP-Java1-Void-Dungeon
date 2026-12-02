@@ -2,6 +2,9 @@ package ui;
 
 import player.Hero;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.charset.Charset;
 import java.util.*;
 
@@ -15,7 +18,7 @@ public class Term {
     
     private static final StringBuilder frame = new StringBuilder();
     private static final ArrayDeque<Character> pending = new ArrayDeque<Character>();
-    private static final Scanner IN = new Scanner(System.in);
+    private static final BufferedReader IN = new BufferedReader(new InputStreamReader(System.in)); // not Scanner: the web build (TeaVM) has no Scanner
     
     // Reads single key presses without Enter. Set by InstantKeys.start(); null = use Enter.
     static InstantReader instantKeys = null;
@@ -149,8 +152,11 @@ public class Term {
     // Reads a key in "type the key, then press Enter" mode.
     static char typedKey() {
         while (pending.isEmpty()) {
-            if (!IN.hasNextLine()) System.exit(0);
-            String line = IN.nextLine().toLowerCase().replace(" ", "");
+            String line;
+            try { line = IN.readLine(); }
+            catch (IOException e) { line = null; }
+            if (line == null) System.exit(0);
+            line = line.toLowerCase().replace(" ", "");
             if (line.isEmpty()) pending.add(ENTER); // Enter on an empty line counts as the Enter key
             for (char c : line.toCharArray()) pending.add(c);
         }

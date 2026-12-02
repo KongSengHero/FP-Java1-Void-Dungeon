@@ -13,6 +13,28 @@ A few options can go after the command, for example `./run.sh --plain`:
 - `--plain` turns off colors and uses simple characters. The game switches to this by itself if your console cannot draw the block characters.
 - `--lines` makes you type a key and press Enter instead of reacting to single key presses.
 
+## Playing in the browser
+
+`web/` holds a browser version that needs no install: the same Java code, compiled to JavaScript with TeaVM and shown in an xterm.js terminal. `web/site/` is a finished static site, so Vercel (or any static host) serves it as is: `vercel.json` points Vercel at that folder and has no build step.
+
+To run it on your own computer, start a small web server from the project folder, then open http://localhost:8765 (stop it with Ctrl+C). The page loads xterm.js from the internet, so you need to be online.
+
+```
+python -m http.server 8765 -d web/site
+```
+
+No Python? `npx serve web/site` does the same with Node.
+
+To put it online, push the repo, then in Vercel choose Add New → Project, import the repo and press Deploy. No settings are needed, and Vercel gives you a public link anyone can play.
+
+After changing the game, rebuild the site (needs Maven) and commit the new `web/site/game.js`:
+
+```
+mvn -f web/pom.xml package
+```
+
+Only two files are web-only: `web/java/WebMain.java` (the browser entry point) and `web/java/ui/WebKeys.java` (key presses from the page). Everything else comes from `src/`. Keep `src/` to classes TeaVM supports; for example it has no `Scanner`, which is why `Term` reads input with a `BufferedReader`.
+
 ## How to play
 
 Keys work instantly, so you never need to press Enter. That comes from the optional file `src/ui/InstantKeys.java`: without it, or when the console cannot do it (some IDE consoles, or Windows without PowerShell), the game asks for Enter after each input. In that mode you can type several keys at once, like `wwdd`.

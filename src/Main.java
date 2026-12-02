@@ -13,8 +13,11 @@ public class Main {
             else if (arg.equals("--lines")) lines = true;
         }
         Term.setup(plain, lines);
-        
-        // Game Loop 
+        run();
+    }
+
+    // Game Loop (also started by the web version, see web/)
+    static void run() {
         while (MenuScreen.title()) {
             Hero hero = MenuScreen.chooseHero();
             if (hero == null) continue;
