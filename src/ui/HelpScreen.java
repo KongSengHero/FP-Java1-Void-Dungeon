@@ -16,7 +16,7 @@ public class HelpScreen {
         println();
         println("Movement: w a s d / ← ↑ → ↓");
         println("Interaction: Walk into them.");
-        println("Inventory: i");
+        println("Inventory: e");
         println();
         println(paint(YELLOW, "TIP:") + " Defending doubles your DEF against the next hit and gives your class bonus: ");
         for (Hero h : Hero.ALL) println(paint(heroColor(h), "  " + h.name + ": " + h.defendBonus()));

@@ -67,13 +67,12 @@ public class Game {
             }
         }
         measureDistances();
-
+        
         for (int r = 0; r < SIZE; r++) {
             for (int c = 0; c < SIZE; c++) {
                 if (map[r].charAt(c) == 'H') areas[r][c].shopStock = Loot.shopStock(hero, dist[r][c], rnd);
             }
         }
-
         enter(startRow, startCol);
     }
 
@@ -122,7 +121,7 @@ public class Game {
         int newRow = playerRow + DR[d];
         int newCol = playerCol + DC[d];
         char spot = area.grid[newRow][newCol];
-
+        
         if (spot == '.') {
             playerRow = newRow;
             playerCol = newCol;
@@ -131,8 +130,7 @@ public class Game {
         else if (spot != '#' && spot != ' ') interact(area, spot, newRow, newCol);
     }
 
-    // The player walked into something: start a fight, open a chest, enter the shop
-    // or the Lost Realm. Enemies and chests are rolled now; farther areas give stronger ones.
+    // The player walked into something: start a fight, open a chest, enter the shop or the Lost Realm. Enemies and chests are rolled now; farther areas give stronger ones.
     private void interact(Area area, char spot, int r, int c) {
         int distance = dist[areaRow][areaCol];
         if (spot == 'E') startFight(Enemy.create(distance, rnd), r, c);

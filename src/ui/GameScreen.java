@@ -30,12 +30,12 @@ public class GameScreen {
                 if (confirmQuit()) return false;
                 continue;
             }
-            else if (key == 'i') {
+            else if (key == 'e') {
                 InventoryScreen.run(game);
                 notice = "";
                 continue;
             }
-            else if (key == '?') {
+            else if (key == 'f') {
                 HelpScreen.show(game);
                 continue;
             }
@@ -84,7 +84,7 @@ public class GameScreen {
         for (int r = 0; r < game.currentArea().grid.length; r++) println(row(r) + (r < map.length ? "     " + map[r] : ""));
         println();
         println(notice);
-        println(dim("wasd or arrows: move   i: inventory   ?: help   q: quit"));
+        println(dim("wasd or arrows: move   e: inventory   f: help   q: quit"));
     }
 
 

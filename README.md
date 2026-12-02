@@ -39,9 +39,9 @@ Only two files are web-only: `web/java/WebMain.java` (the browser entry point) a
 
 Keys work instantly, so you never need to press Enter. That comes from the optional file `src/ui/InstantKeys.java`: without it, or when the console cannot do it (some IDE consoles, or Windows without PowerShell), the game asks for Enter after each input. In that mode you can type several keys at once, like `wwdd`.
 
-While walking, use `w a s d` or the arrow keys. Press `i` for the inventory, `?` for help and `q` to quit. Walking into something uses it: `E` is an enemy, `C` is a chest, `SS` is the Sacred Exchange shop, `RR` is the Lost Realm and `DD` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows every area with the same letters (`S` is the start, a number is how many enemies and chests are left).
+While walking, use `w a s d` or the arrow keys. Press `e` for the inventory, `f` for help and `q` to quit. Walking into something uses it: `E` is an enemy, `C` is a chest, `SS` is the Sacred Exchange shop, `RR` is the Lost Realm and `DD` is the Void Dragon. The gaps in the wall are doors, and the small map on the right shows every area with the same letters (`S` is the start, a number is how many enemies and chests are left).
 
-In a fight, press `1` to attack, `2` or `3` for your two skills, `4` to defend, and `i` or `5` to pick a potion. You cannot change gear in the middle of a fight, and you cannot run away.
+In a fight, press `1` to attack, `2` or `3` for your two skills, `4` to defend, and `e` or `5` to pick a potion. You cannot change gear in the middle of a fight, and you cannot run away.
 
 In the inventory, pick a numbered item to equip a weapon or armor, or to drink a potion. Use `n` and `b` to change pages and `q` to close it. In the shop, type the number of the item you want and press Enter on its own to leave. Things you buy go into your inventory but are not equipped for you.
 
